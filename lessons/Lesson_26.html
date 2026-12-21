@@ -1,0 +1,170 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тригонометрия в движении • 24–43</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192f47;font:18px/1.58 "Segoe UI",sans-serif}main{max-width:1070px;margin:auto;padding:16px}header,section{border-radius:20px;padding:clamp(16px,3vw,34px);margin-bottom:16px;background:white;border:1px solid #dfe6ee}header{background:#152f4c;color:white}header small{color:#abdcd9;letter-spacing:2px;font-weight:bold}nav,.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}nav{flex-wrap:nowrap}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:17px 0 0}h2{font-size:22px;line-height:1.3;margin:0 0 16px}h2 i{font:600 16px system-ui;color:#167572;background:#e6f4f2;padding:6px 9px;border-radius:9px;margin-right:10px}p{margin:12px 0}button,select{font:600 16px "Segoe UI";background:white;border:1px solid #ccd9e5;border-radius:10px;color:#23455a;padding:9px 12px;cursor:pointer}select{flex:1;min-width:0}button:hover,button:focus-visible{background:#e2f4f1}button:disabled{opacity:.45}#go{background:#146b69;color:white}input{width:100%;accent-color:#147774;cursor:pointer;height:23px;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}svg{display:block;width:100%;font:15px "Segoe UI";fill:#34516b}#wheel{touch-action:none;cursor:grab}#wheel:active{cursor:grabbing}.big{font:30px Cambria,serif;text-align:center}.hint,aside,.warn,.task{border-radius:10px;background:#edf8f6;padding:13px 17px;border-left:4px solid #18857c}.warn{background:#fff6e8;border-color:#c2822e}.task{background:#f1f3fc;border-color:#7268b5}aside{background:white;border-color:#acbecd;margin:12px 0}aside b{color:#a65514}label{display:flex;justify-content:space-between;font-weight:600;margin-top:8px}.f{background:#f1f6f9;padding:14px 5px;text-align:center;border-radius:13px;font:clamp(19px,3vw,26px)/1.8 Cambria,serif;overflow:auto}.q{display:inline-flex;vertical-align:middle;flex-direction:column;line-height:1.2;margin:4px;text-align:center}.q span:first-child{border-bottom:1px solid}.q span{padding:1px 3px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:7px 3px;border-bottom:1px solid #e1e9ee}th{background:#f3f7fa}summary{cursor:pointer;color:#166f69;font-weight:600}details{margin-top:13px}small{font-size:14px;color:#48647b}.vals{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}.vals div{background:#f2f6fa;padding:7px 10px;border-radius:9px;font-weight:600}.vals div:first-child{color:#126aab}.vals div:nth-child(2){color:#087565}#live{margin-top:12px}#graph{max-width:830px;margin:auto}#ticks button{padding:5px 8px}#turn{text-align:center}li{padding:4px 0}footer{display:flex;justify-content:space-between} @media(max-width:740px){main{padding:7px}body{font-size:16px}.grid{grid-template-columns:1fr;gap:6px}#wheel{max-height:350px}.bar{gap:4px}button{padding:8px}h2{font-size:19px}table{font-size:14px}}@media print{button,input,nav,footer{display:none}section{break-inside:avoid}header{color:#192f47}}
+
+body{color:#243448;font:16px/1.6 system-ui,sans-serif}main{max-width:900px;padding:20px}header{background:#192f47;padding:30px;border-radius:18px}h1{font:bold 33px Georgia;margin:13px 0 5px}section{border-radius:16px;padding:24px;margin:17px 0}h2{font:bold 24px Georgia;color:#193c56}h2 i{font-size:13px;vertical-align:middle}h3{font-size:17px;color:#23455e}.hint{background:#eaf5f3}.f{font:23px/1.8 Georgia;margin:14px 0}.overflow{overflow:auto}td{font:18px Georgia;padding:12px 8px}tr:first-child td{font:600 14px system-ui;color:#26435e;background:#edf3f8}tr:nth-child(even){background:#f8fafc}aside{border-radius:0;font-size:17px}aside strong{font:20px Georgia}button{font-size:14px}#read{display:grid;grid-template-columns:1fr 1fr;gap:8px}#read div{background:white;border:1px solid #dbe5ed;border-radius:12px;padding:10px;font:bold 24px Georgia;color:#087e73}#read small{display:block;font:12px system-ui;margin-bottom:8px}#turn{font-size:14px;margin-top:8px}.demo{background:#f8fafc;padding:14px;border:1px solid #dce5ed;border-radius:14px;margin-top:16px}nav[hidden],footer[hidden]{display:none}nav:has(+ br){margin-bottom:10px}nav+br{display:none}.vals div{background:white;border:1px solid #dce5ed}#wheel{max-height:none}#ticks button.active{background:#14796f;color:white}#graph{overflow:auto}#graph svg{min-width:520px}@media(max-width:620px){main{padding:9px}header,section{padding:17px}h1{font-size:28px}h2{font-size:21px}.f{font-size:20px}.demo{padding:9px}td{font-size:16px}#read div{font-size:20px}} 
+</style><main><header><nav><button onclick="move(-1)" aria-label="Назад">←</button><select id="menu" aria-label="Выберите параграф"></select><button onclick="move(1)" aria-label="Вперёд">→</button></nav><br><small id="chapter"></small><h1 id="title"></h1></header>
+<div id="before"></div><section><h2><i>05</i>Проверьте на окружности</h2><div class="task" id="demo"></div><div class="demo"><div class="grid"><div><svg id="wheel" viewBox="-206 -206 412 412" aria-label="Перетаскивайте точку на окружности"></svg><div class="big" id="read"></div><div id="turn"></div></div><div>
+<div class="bar"><button id="go">▶ Пуск</button><button id="dir">↺ Против часовой</button><button id="reset">Сначала</button></div>
+<label for="angle">Угол α <span id="av"></span></label><input id="angle" type="range" min="-720" max="720">
+<div id="ticks" class="bar"></div><div class="bar"><button onclick="setA(a-360)">−360°</button><button onclick="setA(a-1)">−1°</button><button onclick="setA(a+1)">+1°</button><button onclick="setA(a+360)">+360°</button></div>
+<div id="extra"><label for="param"><span id="pl"></span><span id="pv"></span></label><input type="range" id="param"></div>
+<label for="speed">Скорость вращения <span id="sv"></span></label><input id="speed" type="range" min="5" max="120" step="5" value="30">
+<div class="vals" id="vals"></div><small>Потяните синюю точку по кругу или крутите колесо мыши над рисунком. Стрелки клавиатуры на ползунке меняют угол на 1°. Значения округлены до тысячных.</small></div></div>
+<div id="graph"></div><div class="hint" id="live"></div></div><details><summary>Точные значения для основных углов</summary><table><tr><th>α<th>0°<th>30°<th>45°<th>60°<th>90°<tr><td>Радианы<td>0<td>π/6<td>π/4<td>π/3<td>π/2<tr><td>cos<td>1<td>√3/2<td>√2/2<td>1/2<td>0<tr><td>sin<td>0<td>1/2<td>√2/2<td>√3/2<td>1<tr><td>tg<td>0<td>√3/3<td>1<td>√3<td>—<tr><td>ctg<td>—<td>√3<td>1<td>√3/3<td>0</table><small>Прочерк означает, что значение не определено.</small></details></section>
+<div id="rest"></div><footer><button onclick="move(-1)">← Назад</button><button onclick="scrollTo(0,0)">К началу ↑</button><button onclick="move(1)">Далее →</button></footer></main>
+<script>
+const data=`-
+-
+Тригонометрические тождества|Тождество верно при всех допустимых значениях переменных. Начните со сложной части, замените частные через синус и косинус и приведите дроби к общему знаменателю.|tg α · ctg α = 1;1 − cos² α = sin² α|Первое равенство требует sin α ≠ 0 и cos α ≠ 0. После сокращения все исходные ограничения сохраняются.|Упростите sin α / (1 + cos α) + (1 + cos α) / sin α.|При sin α ≠ 0 общий знаменатель равен sin α(1 + cos α). Числитель равен sin² α + 1 + 2cos α + cos² α = 2(1 + cos α). Сокращаем и получаем 2/sin α.|Упростите (1 − cos² x) / tg x.|При sin x ≠ 0 и cos x ≠ 0 получаем sin² x · cos x / sin x = sin x cos x.
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-`.trim().split('\n').map(s=>s.replaceAll('|a|','∣a∣').replaceAll('|b|','∣b∣').split('|'))
+const more=`-
+-
+Установите 45°, затем 90°. Сравните исходную дробь и результат сокращения.|Для проверки равенства подстановка удобна, но один пример не доказывает тождество. Обоснование должно работать для каждого допустимого угла. Отдельно запишите, когда исходная запись теряет смысл.|Верно ли (1 − sin² α)/cos α = cos α?|Заменяем числитель на cos² α. Делим на cos α только при cos α ≠ 0. На оставшихся углах равенство доказано. При 90° справа ноль, слева деление на ноль.|Сокращение не возвращает исключённые точки в область определения.
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-`.trim().split('\n').map(s=>s.split('|'))
+
+const ext=[[],["45,90","Где пропадает равенство","Угол 45° позволяет разделить на косинус. В верхней точке при 90° косинус обращается в ноль. Даже если после преобразований дробь исчезла, эту точку нужно помнить.","Как доказать тождество","A = B ⇔ A − B = 0","Можно преобразовать левую часть в правую, обе части в одно выражение или разность в ноль. При переходе между строками сохраняйте область допустимых значений исходных выражений.","Фрагмент,Замена,Ограничение;1 − sin² x,cos² x,нет;1 − cos² x,sin² x,нет;sin x / cos x,tg x,cos x ≠ 0;cos x / sin x,ctg x,sin x ≠ 0","Умножение на сопряжённое выражение","Докажите, что (1 − cos x)/sin x = sin x/(1 + cos x).","В исходном равенстве sin x ≠ 0. Тогда cos x ≠ ±1. Умножим числитель и знаменатель слева на 1 + cos x.","(1 − cos x)(1 + cos x) = 1 − cos² x;1 − cos² x = sin² x","Заменим числитель квадратом синуса и сократим дробь на ненулевой синус.","sin² x / (sin x · (1 + cos x));= sin x / (1 + cos x)","Как выбрать первый шаг","Если есть 1 ± cos x, попробуйте разность квадратов. Если встречаются сразу четыре функции, запишите тангенс и котангенс через синус и косинус."],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
+const $=id=>document.getElementById(id),pi=Math.PI,R=pi/180,C=t=>Math.cos(t*R),S=t=>Math.sin(t*R),zero=x=>Math.abs(x)<1e-8,num=x=>!Number.isFinite(x)?'не определено':zero(x)?'0':x.toLocaleString('ru',{maximumFractionDigits:3}),gcd=(x,y)=>y?gcd(y,x%y):x
+function rad(a){if(!a)return '0';let k=gcd(Math.abs(a),180),d=180/k,h=Math.abs(a)/k;return (a<0?'−':'')+(h===1?'':h)+'π'+(d===1?'':'/'+d)}
+const cfg={28:['Угол β',-180,180,1,30],31:['Поворот',90,360,90,90],32:['Угол β',-360,360,1,-30],33:['Абсцисса a',-1.2,1.2,.05,.5],34:['Высота a',-1.2,1.2,.05,.5],35:['Наклон a',-4,4,.1,1],37:['Порог a',-1.2,1.2,.05,.5],39:['Сдвиг',0,720,15,180],40:['Амплитуда A',.5,3,.5,1],41:['Множитель b',1,4,1,2]}
+let n,a,dir=1,raf=0,drag=null,menu=$('menu'),p=$('param'),angle=$('angle')
+const single=26
+data.forEach((v,i)=>{if(i&&(!single||single===24+i))menu.add(new Option('§ '+(24+i)+'　'+v[0],i+24))})
+function move(d){location.hash=Math.max(25,Math.min(43,n+d))}
+menu.onchange=()=>location.hash=menu.value
+function math(s){return s.replace(/\[([^,\[\]…]+?)\/([^,\[\]…]+?)\]/g,(_,a,b)=>frac(a,b)).replace(/(\d*π|√\d+|\d+)\/(\d+)/g,(_,a,b)=>frac(a,b)).replaceAll(';','<br>')}
+function frac(a,b){return '<span class="q"><span>'+a+'</span><span>'+b+'</span></span>'}
+function F(s){return '<div class="f">'+math(s)+'</div>'}
+function sec(i,t,s){return '<section><h2><i>'+String(i).padStart(2,'0')+'</i>'+t+'</h2>'+s+'</section>'}
+function example(q,r){return '<aside><strong>'+math(q)+'</strong>'+r.split(/(?<=\.) (?=[А-ЯЁA-Za-z0-9π√−(])/).map((x,i,l)=>'<p>'+(i===l.length-1?'<b>'+math(x)+'</b>':math(x))+'</p>').join('')+'</aside>'}
+function tab(s){return '<div class="overflow"><table>'+s.split(';').map((v,i)=>'<tr>'+v.split(',').map(x=>'<td>'+math(x.replaceAll('…','; ').replaceAll('; ',' , '))+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+function picture(pair){
+let [a,b]=pair.split(',').map(Number),X=D*C(a),Y=-D*S(a),U=D*C(b),V=-D*S(b)
+let s=dot(0,0,grey,D,'#f8fbfd')+line(-174,0,174,0,ink)+line(0,-174,0,174,ink)+txt(185,5,'x')+txt(0,-181,'y')+txt(-12,18,'O')
+if(n===37)s+=arc(30,150,D,green,6)
+if(n===38)s+=arc(60,300,D,green,6)
+if(n===43)s+=arc(-90,90,D,green,5)
+if([28,29,30,31,32].includes(n))s+=arc(a,b,78,purple,3)
+if([25,27,33,34,36,37,38,40,41,43].includes(n))s+=Math.abs(X-U)<.1?line(X,-153,X,153,green,2,'5 4'):line(-153,Y,153,Y,green,2,'5 4')
+if(n===32)s+=line(X,Y,U,V,purple,2)+line(0,0,(X+U)/2,(Y+V)/2,purple,2)+dot((X+U)/2,(Y+V)/2,purple)
+for(let [x,y,t,c] of [[X,Y,a,blue],[U,V,b,gold]]){
+s+=line(0,0,x,y,c,2.4)+line(x,y,x,0,c,1,'4 4')+line(x,y,0,y,c,1,'4 4')+dot(x,y,c,5,n===37?'white':c)+txt(169*C(t)+(t===90?28:0),-169*S(t)+6,t+'°',c)}
+return '<svg viewBox="-200 -200 400 400">'+s+'</svg>'}
+function openLesson(){stop();n=single||Number(location.hash.slice(1));if(!data[n-24]||n<25)n=25;menu.value=n
+let [t,u,f,b,q,r,v,w]=data[n-24],[d,e,j,k,l]=more[n-24]
+let [pair,cap,expl,der,eq,proof,table,head,task,step,calc,step2,ans,end,tip]=ext[n-25]
+document.title='§ '+n+' · '+t
+$('chapter').textContent='ТРИГОНОМЕТРИЯ · 10 КЛАСС · § '+n
+$('title').textContent=t
+$('before').innerHTML=sec(1,t,'<p>'+u+'</p><div class="hint">'+e+'</div>')+sec(2,cap,'<div class="grid">'+picture(pair)+'<div>'+expl+'</div></div>')+sec(3,der,F(eq)+'<p>'+proof+'</p>')+sec(4,'Основные формулы',F(f)+'<p>'+b+'</p>'+(n>=33?'<small>k ∈ ℤ — любое целое число.</small>':''))
+$('demo').textContent=d
+$('rest').innerHTML=sec(6,'Справочная таблица',tab(table))+sec(7,head,'<aside><strong>'+math(task)+'</strong><p>'+step+'</p>'+F(calc)+'<p>'+step2+'</p>'+F(ans)+'</aside>')+sec(8,'Разбор примеров','<h3>Пример 1</h3>'+example(q,r)+'<h3>Пример 2</h3>'+example(j,k)+'<h3>Пример 3</h3>'+example(v,w))+sec(9,end,'<p>'+tip+'</p><div class="warn"><strong>Важно!</strong> '+l+'</div>')+sec(10,'Что нужно запомнить',F(f)+'<div class="hint">'+expl+'</div>')+'<center><small>Алгебра и начала математического анализа · § '+n+'</small></center>'
+document.querySelector('nav').hidden=!!single;document.querySelector('footer').hidden=!!single
+document.querySelectorAll('button[onclick^="move"]').forEach(el=>el.disabled=el.getAttribute('onclick').includes('-')?n===25:n===43)
+
+$('extra').hidden=!cfg[n];if(cfg[n]){let [name,min,max,step,v]=cfg[n];$('pl').textContent=name;p.min=min;p.max=max;p.step=step;p.value=v}
+$('ticks').innerHTML=[...new Set([0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360,...({24:[80,100],30:[420],42:[89,91],36:[300]}[n]||[])])].sort((a,b)=>a-b).map(x=>'<button onclick="setA('+x+')">'+x+'°</button>').join('')
+dir=1;$('dir').textContent='↺ Против часовой';setA([80,30,45,55,45,30,60,30,80,60,30,45,60,70,120,40,30,30,45,150][n-24]);scrollTo(0,0)}
+const blue='#176dac',green='#078477',gold='#c06b15',purple='#8052ad',ink='#294663',grey='#a8bacb',D=142
+function line(x,y,X,Y,c=grey,w=1,d=''){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+function dot(x,y,c,r=5,fill=c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="2"/>'}
+function txt(x,y,s,c=ink){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'">'+s+'</text>'}
+function arc(start,end,r,c,w){let pts=[],steps=Math.ceil(Math.abs(end-start)/3);if(!steps)return '';for(let i=0;i<=steps;i++){let t=start+(end-start)*i/steps;pts.push(r*C(t)+','+(-r*S(t)))}return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+function plot(b){let f=n===40?t=>b*C(t):n===41?t=>S(b*t):t=>zero(C(t))?NaN:S(t)/C(t),base=Math.round(a/360)*360,h=n===42?31:98/Math.max(1,b*(n===40)),x=t=>360+(t-base)*.875,y=t=>128-h*f(t),s=''
+for(let j=-4;j<=4;j++){let t=base+90*j,X=x(t);s+=line(X,10,X,246,n===42&&j%2?gold:'#d7e3ed',1.2,j%2?'5 4':'')+txt(X,267,rad(t))}
+s+=line(20,128,700,128,ink)+txt(707,120,'α')+txt(19,133-h,'1')+txt(19,133+h,'−1')
+let path='',pen=false
+for(let t=base-360;t<=base+360;t+=.5){let Y=y(t);if(!isFinite(Y)||Y<6||Y>248){pen=false;continue}path+=(pen?'L':'M')+x(t)+' '+Y.toFixed(2);pen=true}
+s+='<path d="'+path+'" stroke="'+green+'" stroke-width="3" fill="none"/>'+line(x(a),9,x(a),246,blue,2,'4 3')
+if(y(a)>6&&y(a)<248)s+=dot(x(a),y(a),blue,6)
+else s+=txt(x(a),y(a)>248?239:23,Number.isFinite(y(a))?'за шкалой':'разрыв')
+return '<svg viewBox="0 0 720 280">'+s+'</svg>'}
+function draw(){
+let b=+p.value,x=C(a),y=S(a),X=D*x,Y=-D*y,t=zero(x)?NaN:y/x,k=zero(y)?NaN:x/y,rem=a%360,turns=Math.floor(Math.abs(a)/360),q=(a%360+360)%360,quadrant=q%90===0?'ось '+(q%180?'y':'x'):['I','II','III','IV'][Math.floor(q/90)]+' четверть'
+angle.value=a;$('av').textContent=a+'°';$('sv').textContent=$('speed').value+'°/с';$('pv').textContent=num(b)+([28,31,32,39].includes(n)?'°':'')
+$('read').innerHTML='<div><small>ГРАДУСЫ</small>'+a+'°</div><div><small>РАДИАНЫ</small>'+rad(a)+'</div>';$('turn').innerHTML=quadrant+' · '+(a<0?'по часовой':a>0?'против часовой':'начало')+'<br>Полных оборотов: '+turns+' · остаток '+rem+'°'
+$('vals').innerHTML=['cos α = '+num(x),'sin α = '+num(y),'tg α '+(zero(x)?'не определён':'= '+num(t)),'ctg α '+(zero(y)?'не определён':'= '+num(k))].map(s=>'<div>'+s+'</div>').join('')
+let s=dot(0,0,grey,D,'#f8fbfd')
+for(let i=0;i<360;i+=15)s+=line(C(i)*D,-S(i)*D,C(i)*(D-(i%45?5:10)),-S(i)*(D-(i%45?5:10)),grey)
+s+=line(-170,0,171,0,ink)+line(0,170,0,-171,ink)+'<path d="M171 0l-8 -4v8z M0 -171l-4 8h8z" fill="'+ink+'"/>'+txt(183,5,'0°')+txt(-183,5,'180°')+txt(0,-179,'90°')+txt(0,188,'270°')+txt(155,-12,'x',blue)+txt(14,-155,'y',green)
+for(let i=0;i<4;i++)s+=txt(115*C(i*90+45),5-115*S(i*90+45),['I','II','III','IV'][i],'#9cabb9')
+for(let j of [30,45,60,120,135,150,210,225,240,300,315,330])s+=txt(182*C(j),182*-S(j)+5,rad(j),q===j?green:ink)
+document.querySelectorAll('#ticks button').forEach(el=>el.classList.toggle('active',parseInt(el.textContent)===a))
+for(let i=0;i<turns;i++)s+=arc(0,360,149+i*5,a<0?gold:'#87cfc5',3)
+if(rem){let r=149+turns*5;s+=arc(0,rem,r,a<0?gold:green,3)+'<path transform="rotate('+(-rem)+') translate('+r+' 0) scale(1 '+Math.sign(rem)+')" d="M0 -7L-5 5H5Z" fill="'+green+'"/>'}
+let z=({27:-a,28:a+b,29:2*a,30:a/2,31:a+b,32:b,36:2*a,39:a+b,41:b*a,43:Math.asin(y)/R})[n],msg='',top=''
+if(z!=null){let u=D*C(z),v=-D*S(z);s+=line(0,0,u,v,gold,2.8,'6 4')+line(u,v,u,0,gold,1.4,'3 4')+line(u,v,0,v,gold,1.4,'3 4');top+=dot(u,v,gold,10,'none')
+if(n===32)s+=line(X,Y,u,v,purple,2)+dot((X+u)/2,(Y+v)/2,purple)
+msg='Золотая точка · '+({27:'−α',28:'α + β',29:'2α',30:'α/2',31:'α + '+b+'°',32:'β',36:'2α',39:'α + '+b+'°',41:'bα',43:'arcsin(sin α)'})[n]+' = '+num(z)+'°. Координаты ('+num(C(z))+'; '+num(S(z))+'). '
+}
+if([33,34,37,38].includes(n)){
+let vertical=n===33||n===38,h=n===38?.5:b,H=h*D,m=Math.sqrt(Math.max(0,1-h*h))*D
+s+=vertical?line(H,-150,H,150,gold,2):line(-150,-H,150,-H,gold,2)
+if(n===37&&h<1){let l=Math.asin(Math.max(-1,h))/R;s+=arc(l,180-l,D,green,6)}
+if(n===38)s+=arc(60,300,D,green,6)
+if(Math.abs(h)<=1)for(let sign of [-1,1])top+=dot(vertical?H:m*sign,vertical?m*sign:-H,gold,6,n===37?'white':gold)
+msg='Точек пересечения: '+(Math.abs(h)>1?0:Math.abs(h)===1?1:2)+'. '
+if(n===33||n===34){let val=vertical?x:y;msg+=(zero(val-h)?'Текущий угол подходит.':'Текущий угол не подходит.')+' '+(vertical?'cos':'sin')+' α = '+num(val)+'.'}
+if(n===37)msg+='sin α = '+num(y)+'. '+(y>h+1e-8?'Точка выше прямой. Угол подходит.':'Угол не подходит. Граница исключена.')
+if(n===38)msg='1 − 2cos α = '+num(1-2*x)+'. '+(x>.50000001?'Действительного корня нет.':'y = '+num(Math.sqrt(Math.max(0,1-2*x)))+'.')
+}
+if(n===35||n===42){let w=n===35?Math.atan(b)/R:a,L=166;s+=line(-L*C(w),L*S(w),L*C(w),-L*S(w),gold,2.5)
+if(n===35){for(let j of [-1,1])top+=dot(j*D*C(w),-j*D*S(w),gold,9,'none');msg='Основной угол ≈ '+num(w)+'°. Следующая точка через 180°. '+(zero(t-b)?'Текущий угол подходит.':'')}
+else{s+=line(D,-170,D,170,green,2);if(Math.abs(t)<1.2)top+=dot(D,-t*D,green);msg=zero(x)?'Вертикальные прямые параллельны. Тангенс не определён.':'tg α ≈ '+num(t)+(Math.abs(t)>=1.2?'. Пересечение с прямой x = 1 за краем рисунка.':'. Зелёная точка показывает высоту на прямой x = 1.')}}
+if(n===24)msg='P ('+num(x)+'; '+num(y)+'). '+(zero(x)?'На вертикальной оси cos α = 0, делить на него нельзя.':zero(y)?'На горизонтальной оси sin α = 0, делить на него нельзя.':x*y>0?'Знаки координат совпадают. Тангенс и котангенс положительны.':'Знаки координат различны. Тангенс и котангенс отрицательны.')
+if(n===25){s+='<path d="M0 0H'+X+'V'+Y+'Z" fill="#b9e8df" opacity=".55"/>';msg='cos² α + sin² α ≈ '+num(x*x)+' + '+num(y*y)+' = 1. Гипотенуза равна радиусу.'}
+if(n===26)msg=zero(x)?'Слева 0/0, справа 0. Исходная дробь не определена.':'(1 − sin² α)/cos α ≈ '+num((1-y*y)/x)+'. Справа cos α ≈ '+num(x)+'.'
+if(n===32)msg+='Высота середины ≈ '+num((y+S(b))/2)+'. Сумма синусов ≈ '+num(y+S(b))+'.'
+if(n===36)msg+='sin 2α − sin α ≈ '+num(S(z)-y)+(zero(S(z)-y)?'. Это корень.':'. Высоты различаются.')
+if(n===39)msg+='Квадраты синусов: '+num(y*y)+' и '+num(S(z)**2)+'.'
+if(n===40)msg='y = '+num(b)+' · cos α ≈ '+num(b*x)+'. Период 2π. Значения от −'+num(b)+' до '+num(b)+'.'
+if(n===41)msg+='Период '+rad(360/b)+'.'
+s+=line(X,Y,0,Y,green,1.5,'4 3')+line(X,Y,X,0,blue,1.5,'4 3')+line(0,0,X,0,blue,5)+line(0,0,0,Y,green,5)+line(0,0,X,Y,blue,2.7)+dot(0,0,ink,3)+top+dot(X,Y,blue,7)
+$('wheel').innerHTML=s;$('live').textContent=msg;$('graph').innerHTML=n>=40&&n<=42?plot(b):''}
+function stop(){cancelAnimationFrame(raf);raf=0;$('go').textContent='▶ Пуск'}
+function setA(v){stop();a=Math.max(-720,Math.min(720,Math.round(v)));draw()}
+angle.oninput=()=>setA(+angle.value);p.oninput=draw;$('speed').oninput=draw
+$('go').onclick=()=>{if(raf)return stop();if(a*dir===720)a=0;let last=performance.now(),v=a;function frame(now){v+=dir*(now-last)*$('speed').value/1000;last=now;if(Math.abs(v)>=720)return setA(v);if(a!==Math.round(v)){a=Math.round(v);draw()}raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame);$('go').textContent='Ⅱ Пауза'}
+$('dir').onclick=()=>{dir*=-1;$('dir').textContent=dir>0?'↺ Против часовой':'↻ По часовой'}
+$('reset').onclick=()=>setA(0)
+let wheel=$('wheel')
+function point(e){let r=wheel.getBoundingClientRect();return Math.atan2(r.top+r.height/2-e.clientY,e.clientX-r.left-r.width/2)/R}
+function dragTo(e){let v=point(e);setA(a+((v-a)%360+540)%360-180)}
+wheel.onpointerdown=e=>{drag=e.pointerId;wheel.setPointerCapture(drag);dragTo(e)}
+wheel.onpointermove=e=>{if(drag===e.pointerId)dragTo(e)}
+wheel.onlostpointercapture=()=>drag=null
+wheel.onwheel=e=>{e.preventDefault();setA(a-5*Math.sign(e.deltaY))}
+onhashchange=openLesson;openLesson()
+</script></html>
