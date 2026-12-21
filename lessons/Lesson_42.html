@@ -186,7 +186,7 @@ if(type==='grade')for(let g=7;g<=11;g++)add(g+' класс',g===10?'23 темы'
 if(type==='subject')areas.forEach((v,i)=>{if(!i&&grade!==10)return;add(v,!i?'23 темы':'Пока нет уроков',i===area,!i?lastTopic:'class-'+grade+'-'+i)})
 if(type==='topics')Array.from(menu.options).forEach((o,i)=>{
 if([0,12,17].includes(i)){let h=document.createElement('h3');h.textContent=i===0?'Углы и формулы':i===12?'Уравнения и неравенства':'Функции и графики';options.append(h)}
-add(o.textContent.replace(/^d+.s*/,''),'',+o.value===n,o.value,i+1)})
+add(o.textContent.slice(o.textContent.indexOf('.')+1).trim(),'',+o.value===n,o.value,i+1)})
 dialog.showModal();dialog.scrollTop=0
 let cur=options.querySelector('[aria-current=true]');if(cur){cur.focus({preventScroll:true});if(cur.offsetTop>dialog.clientHeight-70)dialog.scrollTop=cur.offsetTop-dialog.clientHeight/2}
 }
