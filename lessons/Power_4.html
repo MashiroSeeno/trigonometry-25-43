@@ -298,7 +298,7 @@ $('logPage').oninput=drawPow;drawPow();scrollTo(0,0)
 }
 function lessonLog(){
 let [title,first,p1,f1,note,f2,second,p2,f3,p3,third,p4,f4,p5,f5,lab,desc,table,examples,warn,tip]=powNo?powers[powNo-1]:logs[logNo-1]
-let p=t=>'<p>'+lm(t)+'</p>',f=t=>'<div class="f">'+lm(t).replaceAll(';','<br>')+'</div>'
+let p=t=>'<p>'+lm(t)+'</p>',f=t=>'<div class="f">'+t.split(';').map(lm).join('<br>')+'</div>'
 $('chapter').textContent=powNo?'СТЕПЕНИ И КОРНИ · ТЕМА '+powNo+' ИЗ 7':'ЛОГАРИФМЫ · ТЕМА '+logNo+' ИЗ 6'
 $('title').textContent=title;document.title='Тема '+(powNo||logNo)+' · '+title
 document.querySelectorAll('button[onclick^="move"]').forEach(el=>el.disabled=el.getAttribute('onclick').includes('-')?(powNo||logNo)===1:(powNo===7||logNo===6))
