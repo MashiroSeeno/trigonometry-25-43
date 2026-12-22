@@ -45,8 +45,15 @@ dialog::backdrop{background:#24223c88}
 main.empty>:not(header):not(#empty),[hidden]{display:none!important}
 #empty button{margin:6px 6px 0 0}#return{background:var(--ink);color:white}
 @media(max-width:650px){nav{grid-template-columns:1fr 1fr 42px 42px;gap:7px}#grade{grid-column:span 1}#subject{grid-column:span 3}#topics{grid-column:span 2}nav button:nth-child(-n+3){font-size:14px;padding:8px 10px;gap:6px}nav button{min-height:40px}dialog{padding:16px}.topline{top:-16px}footer{gap:4px}footer button{font-size:13px;padding:6px}}
+
+nav{grid-template-columns:auto auto minmax(0,1fr) auto 46px 46px}
+nav:has(#unit[hidden]){grid-template-columns:auto 1fr auto 46px 46px}
+#unit{background:var(--lilac)}#topics{font:600 16px "Segoe UI",sans-serif;padding:10px 16px}
+.unitCard{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:18px;background:var(--cream);padding:17px}
+.unitCard span{font-size:15px}
+@media(max-width:780px){nav,nav:has(#unit[hidden]){grid-template-columns:1fr 1fr 42px 42px}#grade{grid-column:span 2}#subject{grid-column:span 2}#unit{grid-column:span 2}#topics{grid-column:span 2;font-size:14px;padding:8px}nav button[onclick^="move"]{grid-row:3}nav button[onclick="move(-1)"]{grid-column:3}nav button[onclick="move(1)"]{grid-column:4}nav:not(:has(#unit[hidden])) #topics{grid-column:span 2;grid-row:3}nav:not(:has(#unit[hidden])) #unit{grid-column:span 4}nav:has(#unit[hidden]) button[onclick^="move"]{grid-row:2}}
 </style><main><header><nav aria-label="Навигация по курсу">
-<button id="grade" onclick="pick('grade')">10 класс</button><button id="subject" onclick="pick('subject')">Тригонометрия</button><button id="topics" onclick="pick('topics')">Все темы</button>
+<button id="grade" onclick="pick('grade')">10 класс</button><button id="subject" onclick="pick('subject')">Алгебра</button><button id="unit" onclick="pick('unit')">Тригонометрия</button><button id="topics" onclick="pick('topics')">Все темы</button>
 <button onclick="move(-1)" aria-label="Предыдущая тема" title="Предыдущая тема">←</button><button onclick="move(1)" aria-label="Следующая тема" title="Следующая тема">→</button></nav><select hidden id="menu" aria-label="Темы"></select>
 <dialog id="picker" aria-labelledby="pickTitle"><div class="topline"><h2 id="pickTitle"></h2><button aria-label="Закрыть" onclick="$('picker').close()">×</button></div><div id="options"></div></dialog><br><small id="chapter"></small><h1 id="title"></h1><svg class="orbit" aria-hidden="true" viewBox="0 0 190 150"><g transform="translate(95 75)"><circle r="57" fill="#CBCBE7"/><path d="M-57 0A57 57 0 0 1 0 -57V0Z" fill="#ACBD6F"/><path d="M0 0V57A57 57 0 0 0 57 0Z" fill="#FCE2A9"/><ellipse rx="89" ry="28" transform="rotate(-29)" stroke="#FDFAE7" stroke-width="2" fill="none"/><circle cx="-73" cy="21" r="8" fill="#F16F33"/><path d="M0 -43L7 -15L29 -29L15 -7L43 0L15 7L29 29L7 15L0 43L-7 15L-29 29L-15 7L-43 0L-15 -7L-29 -29L-7 -15Z" fill="#F16F33"/><circle r="7" fill="#FDFAE7"/></g></svg></header><section id="empty" hidden><h2>Уроки пока не добавлены</h2><button onclick="pick('subject')">Другой раздел</button><button id="return" onclick="location.hash=lastTopic">Вернуться к тригонометрии</button></section>
 <div id="before"></div><section><h2><i>05</i>Проверьте на окружности</h2><div class="task" id="demo"></div><div class="demo"><div class="grid"><div><svg id="wheel" viewBox="-206 -206 412 412" aria-label="Перетаскивайте точку на окружности"></svg><div class="big" id="read"></div><div id="turn"></div></div><div>
@@ -143,7 +150,7 @@ demo='Переходите из одной четверти в другую. П�
 post=sec(6,'Значения на координатных осях',axes+P('При 90° координаты равны (0, 1). Тангенс не определён, так как его знаменатель равен нулю. Котангенс равен 0/1 = 0. Прочерк в таблице означает отсутствие значения.'))+sec(7,'Как определить знак',H('Уберите полные обороты. Определите четверть или ось. Проверьте нужную координату или знак частного.')+example('sin 148°','90° < 148° < 180°. Во второй четверти ордината положительна. Значит sin 148° > 0.')+example('cos 7π/6','6π/6 < 7π/6 < 9π/6. Угол лежит в третьей четверти. Значит cos 7π/6 < 0.')+G(svg(base+arc(0,-135,D,gold,5)+line(0,0,-100,100,ink,3)+dot(-100,100,gold)+txt(56,76,'−135°',gold)),example('tg(−135°)','Прибавим 360°. Получим 225°. В третьей четверти обе координаты отрицательны. Тангенс положителен.'))+example('ctg 1020°','Вычтем 720°. Получили 300°, четвёртая четверть. Косинус положителен, синус отрицателен. Котангенс отрицателен.')+example('sin(−5π/4)','Прибавим 8π/4. Получаем 3π/4. Во второй четверти синус положителен.'))+sec(8,'Углы без числа π',W('Без знака градуса аргумент выражен в радианах.')+tab('Угол,Радианы,Приближённое значение;90°,π/2,1.571;180°,π,3.142;270°,3π/2,4.712;360°,2π,6.283').replace(/(\d)\.(\d)/g,'$1,$2')+example('sin 2','π/2 < 2 < π. Во второй четверти синус положителен.')+example('cos 4','π < 4 < 3π/2. В третьей четверти косинус отрицателен.')+example('tg 5','3π/2 < 5 < 2π. В четвёртой четверти тангенс отрицателен.')+example('cos(−3)','−3 + 2π ≈ 3,283. Это третья четверть. Косинус отрицателен.'))+sec(9,'Произведения и частные',example('sin 120° · cos 210°','Первый множитель положителен, второй отрицателен. Произведение отрицательно.')+F('[sin 5 · cos 2/tg 4]')+P('Оба множителя в числителе отрицательны. Тангенс в знаменателе положителен. Получаем положительное частное.')+example('sin² 200° · cos³ 120°','Квадрат отрицательного синуса положителен. Куб отрицательного косинуса отрицателен. Произведение отрицательно.'))+sec(10,'Что нужно запомнить',st+H('Синус определяем по высоте, косинус — по горизонтальной координате. Для тангенса и котангенса сначала проверяем знаменатель.'))
 }
 $('before').innerHTML=pre;$('rest').innerHTML=post;$('demo').textContent=demo
-$('title').textContent=titles[n-21];document.title='Тема '+(n-20)+' · '+titles[n-21];$('chapter').textContent='ТЕМА '+(n-20)+' ИЗ 23'
+$('title').textContent=titles[n-21];document.title='Тема '+(n-20)+' · '+titles[n-21];$('chapter').textContent='ТРИГОНОМЕТРИЯ · ТЕМА '+(n-20)+' ИЗ 23'
 }
 
 
@@ -169,21 +176,22 @@ for(let [x,y,t,c] of [[X,Y,a,blue],[U,V,b,gold]]){
 s+=line(0,0,x,y,c,2.4)+line(x,y,x,0,c,1,'4 4')+line(x,y,0,y,c,1,'4 4')+dot(x,y,c,5,n===37?'white':c)+txt(169*C(t)+(t===90?28:0),-169*S(t)+6,t+'°',c)}
 return '<svg viewBox="-200 -200 400 400">'+s+'</svg>'}
 
-const areas=['Тригонометрия','Алгебра','Геометрия']
-let grade=10,area=0,lastTopic=21
+const areas=['','Алгебра','Геометрия']
+let grade=10,area=1,lastTopic=21
 function pick(type){
 let dialog=$('picker'),options=$('options')
 options.replaceChildren()
-$('pickTitle').textContent=type==='grade'?'Выберите класс':type==='subject'?grade+' класс · Разделы':'10 класс · Тригонометрия'
+$('pickTitle').textContent=type==='grade'?'Выберите класс':type==='subject'?grade+' класс · Разделы':type==='unit'?'10 класс · Алгебра':'Тригонометрия · 23 темы'
 function add(label,info,current,target,index){
 let el=document.createElement('button')
 el.innerHTML=(index?'<b>'+index+'</b>':'')+label+(info?'<small>'+info+'</small>':'')
 el.setAttribute('aria-current',String(current))
-el.onclick=()=>{dialog.close();location.hash=target}
+el.onclick=()=>{dialog.close();if(target==='unit')pick('unit');else if(target==='topics')pick('topics');else location.hash=target}
 options.append(el)
 }
-if(type==='grade')for(let g=7;g<=11;g++)add(g+' класс',g===10?'23 темы':'Пока нет уроков',grade===g,g===10?lastTopic:'class-'+g+'-1')
-if(type==='subject')areas.forEach((v,i)=>{if(!i&&grade!==10)return;add(v,!i?'23 темы':'Пока нет уроков',i===area,!i?lastTopic:'class-'+grade+'-'+i)})
+if(type==='grade')for(let g=7;g<=11;g++)add(g+' класс',g===10?'1 тема по алгебре':'Пока нет уроков',grade===g,'class-'+g+'-1')
+if(type==='subject')areas.forEach((v,i)=>{if(!i)return;let ready=i===1&&grade===10;add(v,ready?'1 тема':'Пока нет уроков',i===area,ready?'unit':'class-'+grade+'-'+i)})
+if(type==='unit')add('Тригонометрия','23 темы',true,'topics',1)
 if(type==='topics')Array.from(menu.options).forEach((o,i)=>{
 if([0,12,17].includes(i)){let h=document.createElement('h3');h.textContent=i===0?'Углы и формулы':i===12?'Уравнения и неравенства':'Функции и графики';options.append(h)}
 add(o.textContent.slice(o.textContent.indexOf('.')+1).trim(),'',+o.value===n,o.value,i+1)})
@@ -193,11 +201,15 @@ let cur=options.querySelector('[aria-current=true]');if(cur){cur.focus({preventS
 
 function catalog(){
 let match=location.hash.match(/^#class-(7|8|9|10|11)-([12])$/)
-grade=match?+match[1]:10;area=match?+match[2]:0
+grade=match?+match[1]:10;area=match?+match[2]:1
 $('grade').textContent=grade+' класс';$('subject').textContent=areas[area]
 document.querySelector('main').classList.toggle('empty',!!match)
-$('empty').hidden=!match;$('topics').disabled=!!match
-$('topics').textContent=match?'Нет тем':'Все темы'
+let ready=grade===10&&area===1
+$('unit').hidden=!ready||!!match
+$('empty').hidden=!match;$('topics').disabled=!ready
+$('topics').onclick=()=>pick(match?'unit':'topics')
+$('empty').innerHTML=ready?'<h2>Темы алгебры · 10 класс</h2><button class="unitCard" onclick="pick(&quot;topics&quot;)">1. Тригонометрия <span>23 темы →</span></button>':'<h2>Уроки пока не добавлены</h2><button onclick="pick(&quot;subject&quot;)">Другой раздел</button><button id="return" onclick="location.hash=lastTopic">Вернуться к тригонометрии</button>'
+$('topics').textContent=match?(ready?'1 тема':'Нет тем'):'Все темы'
 if(match){
 document.querySelectorAll('button[onclick^="move"]').forEach(b=>b.disabled=true)
 $('chapter').textContent=grade+' КЛАСС';document.title=$('title').textContent=areas[area]
@@ -207,7 +219,7 @@ function openLesson(){stop();if(catalog())return;n=Number(location.hash.slice(1)
 if(n<25)early();else{let [t,u,f,b,q,r,v,w]=data[n-24],[d,e,j,k,l]=more[n-24]
 let [pair,cap,expl,der,eq,proof,table,head,task,step,calc,step2,ans,end,tip]=ext[n-25]
 document.title='Тема '+(n-20)+' · '+t
-$('chapter').textContent='ТЕМА '+(n-20)+' ИЗ 23'
+$('chapter').textContent='ТРИГОНОМЕТРИЯ · ТЕМА '+(n-20)+' ИЗ 23'
 $('title').textContent=t
 $('before').innerHTML=sec(1,t,'<p>'+u+'</p><div class="hint">'+e+'</div>')+sec(2,cap,'<div class="grid">'+picture(pair)+'<div>'+expl+'</div></div>')+sec(3,der,F(eq)+'<p>'+proof+'</p>')+sec(4,'Основные формулы',F(f)+'<p>'+b+'</p>'+(n>=33?'<small>k ∈ ℤ — любое целое число.</small>':''))
 $('demo').textContent=d
