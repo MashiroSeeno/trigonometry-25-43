@@ -52,7 +52,7 @@ nav:has(#unit[hidden]){grid-template-columns:auto 1fr auto 46px 46px}
 .unitCard{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:18px;background:var(--cream);padding:17px}
 .unitCard span{font-size:15px}
 @media(max-width:780px){nav,nav:has(#unit[hidden]){grid-template-columns:1fr 1fr 42px 42px}#grade{grid-column:span 2}#subject{grid-column:span 2}#unit{grid-column:span 2}#topics{grid-column:span 2;font-size:14px;padding:8px}nav button[onclick^="move"]{grid-row:3}nav button[onclick="move(-1)"]{grid-column:3}nav button[onclick="move(1)"]{grid-column:4}nav:not(:has(#unit[hidden])) #topics{grid-column:span 2;grid-row:3}nav:not(:has(#unit[hidden])) #unit{grid-column:span 4}nav:has(#unit[hidden]) button[onclick^="move"]{grid-row:2}}
-#trigPage>section h2 i,#logPage>section:nth-child(5) h2 i{background:var(--orange);color:#281916}#lgPlot{overflow:auto}#lgPlot svg{min-width:470px}#logPage sub,#logPage sup{font-size:.71em;line-height:0}#logPage .f{overflow-wrap:anywhere}#lgRead{font-size:17px;line-height:1.9}#lgRead sub,#lgRead sup{line-height:1}#logPage select{margin:4px 0 8px}#logPage td{line-height:1.6}#logPage .q{margin:6px 3px}#logPage .hint b{color:#31304b}.unitCard+.unitCard{background:#e8e8f8;color:#393755}#logPage .f{line-height:2.1}</style><main><header><nav aria-label="Навигация по курсу">
+#trigPage>section h2 i,#logPage>section:nth-child(5) h2 i{background:var(--orange);color:#281916}#lgPlot{overflow:auto}#lgPlot svg{min-width:470px}#logPage sub,#logPage sup{font-size:.71em;line-height:0}#logPage .f{overflow-wrap:anywhere}#lgRead{font-size:17px;line-height:1.9}#lgRead sub,#lgRead sup{line-height:1}#logPage select{margin:4px 0 8px}#logPage td{line-height:1.6}#logPage .q{margin:6px 3px}#logPage .hint b{color:#31304b}.unitCard+.unitCard{background:#e8e8f8;color:#393755}#logPage .f{line-height:2.1}</style><main><header id="lessonStart" tabindex="-1"><nav aria-label="Навигация по курсу">
 <button id="grade" onclick="pick('grade')">10 класс</button><button id="subject" onclick="pick('subject')">Алгебра</button><button id="unit" onclick="pick('unit')">Тригонометрия</button><button id="topics" onclick="pick('topics')">Все темы</button>
 <button onclick="move(-1)" aria-label="Предыдущая тема" title="Предыдущая тема">←</button><button onclick="move(1)" aria-label="Следующая тема" title="Следующая тема">→</button></nav><select hidden id="menu" aria-label="Темы"></select>
 <dialog id="picker" aria-labelledby="pickTitle"><div class="topline"><h2 id="pickTitle"></h2><button aria-label="Закрыть" onclick="$('picker').close()">×</button></div><div id="options"></div></dialog><br><small id="chapter"></small><h1 id="title"></h1><svg class="orbit" aria-hidden="true" viewBox="0 0 190 150"><g transform="translate(95 75)"><circle r="57" fill="#CBCBE7"/><path d="M-57 0A57 57 0 0 1 0 -57V0Z" fill="#ACBD6F"/><path d="M0 0V57A57 57 0 0 0 57 0Z" fill="#FCE2A9"/><ellipse rx="89" ry="28" transform="rotate(-29)" stroke="#FDFAE7" stroke-width="2" fill="none"/><circle cx="-73" cy="21" r="8" fill="#F16F33"/><path d="M0 -43L7 -15L29 -29L15 -7L43 0L15 7L29 29L7 15L0 43L-7 15L-29 29L-15 7L-43 0L-15 -7L-29 -29L-7 -15Z" fill="#F16F33"/><circle r="7" fill="#FDFAE7"/></g></svg></header><section id="empty" hidden><h2>Уроки пока не добавлены</h2><button onclick="pick('subject')">Другой раздел</button><button id="return" onclick="location.hash=lastTopic">Вернуться к уроку</button></section>
@@ -64,7 +64,7 @@ nav:has(#unit[hidden]){grid-template-columns:auto 1fr auto 46px 46px}
 <label for="speed">Скорость вращения <span id="sv"></span></label><input id="speed" type="range" min="5" max="120" step="5" value="30">
 <div class="vals" id="vals"></div><small>Потяните фиолетовую точку по кругу или крутите колесо мыши над рисунком. Стрелки клавиатуры на ползунке меняют угол на 1°. Значения округлены до тысячных.</small></div></div>
 <div id="graph"></div><div class="hint" id="live"></div></div><details><summary>Точные значения для основных углов</summary><table><tr><th>α<th>0°<th>30°<th>45°<th>60°<th>90°<tr><td>Радианы<td>0<td>π/6<td>π/4<td>π/3<td>π/2<tr><td>cos<td>1<td>√3/2<td>√2/2<td>1/2<td>0<tr><td>sin<td>0<td>1/2<td>√2/2<td>√3/2<td>1<tr><td>tg<td>0<td>√3/3<td>1<td>√3<td>—<tr><td>ctg<td>—<td>√3<td>1<td>√3/3<td>0</table><small>Прочерк означает, что значение не определено.</small></details></section>
-<div id="rest"></div></div><footer><button onclick="move(-1)">← Назад</button><button onclick="scrollTo(0,0)">К началу ↑</button><button onclick="move(1)">Далее →</button></footer></main>
+<div id="rest"></div></div><footer><button onclick="move(-1)">← Назад</button><button type="button" id="backToStart">К началу ↑</button><button onclick="move(1)">Далее →</button></footer></main>
 <script>
 const data=`
 Знаки синуса, косинуса и тангенса угла|На единичной окружности точка P имеет координаты (cos α, sin α). Справа от вертикальной оси косинус положителен, слева отрицателен. Выше горизонтальной оси синус положителен, ниже отрицателен.|tg α = [sin α/cos α]　 ctg α = [cos α/sin α]|У частного одинаковые знаки дают плюс, разные дают минус. На осях проверяйте знаменатель отдельно. При α = π/2 тангенс не определён, а котангенс равен нулю.|Определите знаки функций угла −5π/6.|Прибавим полный оборот. Получим 7π/6, то есть 210°. Точка слева и внизу, поэтому sin α < 0 и cos α < 0. Оба частных положительны.|Сравните с нулём sin 5 · tg 5. Угол дан в радианах.|3π/2 < 5 < 2π. В IV четверти оба множителя отрицательны. Произведение положительно.
@@ -370,5 +370,12 @@ wheel.onpointerdown=e=>{drag=e.pointerId;wheel.setPointerCapture(drag);dragTo(e)
 wheel.onpointermove=e=>{if(drag===e.pointerId)dragTo(e)}
 wheel.onlostpointercapture=()=>drag=null
 wheel.onwheel=e=>{e.preventDefault();setA(a-5*Math.sign(e.deltaY))}
+function goToStart(){
+ const head=document.getElementById('lessonStart')
+ head.focus({preventScroll:true})
+ head.scrollIntoView({block:'start',behavior:'instant'})
+ window.scrollTo(0,0)
+}
+document.getElementById('backToStart').addEventListener('click',goToStart)
 onhashchange=openLesson;openLesson()
 </script></html>
