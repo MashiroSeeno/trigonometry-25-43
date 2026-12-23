@@ -921,3 +921,43 @@ function route(){let h=location.hash||'',m=h.match(/^#(?:class|exam)-(7|8|9|10|1
 window.onhashchange=route;route();
 })();
 </script></html>
+
+<style id="portal-navigation-v2">
+#portal .portal-brand{display:none}
+#portal .portal-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:132px;padding:24px 30px}
+#portal .portal-hero h1{max-width:100%;margin:0;color:var(--cream)}
+#portal .portal-hero p{margin:8px 0 0;max-width:100%}
+#portal .portal-hero svg.portal-orbit{position:static;display:block;flex:0 0 132px;width:132px;height:auto;fill:none;stroke:none;max-height:none;z-index:auto}
+#portal .portal-hero.home-logo{justify-content:center;min-height:190px;padding:20px}
+#portal .portal-hero.home-logo svg.portal-orbit{width:190px;flex-basis:190px}
+#portal .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+#portal .entry-button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:26px;min-height:130px;border-radius:22px;background:var(--lilac);color:#393755;font:600 clamp(24px,4vw,36px)/1.2 Georgia;border:1px solid var(--edge);transition:background .15s,transform .15s}
+#portal .entry-button:nth-child(2){background:var(--leaf)}
+#portal .entry-button:hover,#portal .entry-button:focus-visible{background:var(--honey);color:#393755;transform:translateY(-2px)}
+#portal .entry-button span{font:500 27px system-ui}
+#portal .portal-level,#portal .portal-level[aria-pressed=true]{color:#393755;background:white;border-color:var(--edge);box-shadow:none}
+#portal .portal-exams .portal-level{background:var(--cream);color:#393755}
+#portal .portal-level:enabled:hover,#portal .portal-level:focus-visible{background:var(--lilac);color:#393755;border-color:var(--ink)}
+#portal .portal-exams .portal-level:enabled:hover,#portal .portal-exams .portal-level:focus-visible{background:var(--honey);color:#393755}
+@media(max-width:600px){#portal .portal-hero{padding:18px;gap:8px;min-height:116px}#portal .portal-hero svg.portal-orbit{width:82px;flex-basis:82px}#portal .portal-hero h1{font-size:clamp(25px,6.8vw,36px)}#portal .portal-hero.home-logo{min-height:155px}#portal .portal-hero.home-logo svg.portal-orbit{width:146px;flex-basis:146px}#portal .entry-grid{grid-template-columns:1fr;gap:12px}#portal .entry-button{min-height:100px;padding:22px}}
+</style>
+<script id="portal-navigation-v2-script">
+(function(){
+const p=document.getElementById('portal'),main=document.querySelector('main'),nav=document.getElementById('lessonNav'),oldRoute=window.onhashchange;
+const logo=document.querySelector('#lessonStart svg.orbit').cloneNode(true);logo.setAttribute('class','portal-orbit');const emblem=logo.outerHTML;
+const levels=['7','8','9','10','11','oge','ege'];const name=l=>l==='oge'?'ОГЭ':l==='ege'?'ЕГЭ':l+' класс';const hash=(l,a)=>'#'+(l==='oge'||l==='ege'?'exam-':'class-')+l+'-'+a;
+const link=(href,label)=>'<a href="'+href+'">'+label+'</a>';
+const crumbs=(items)=>'<div class="portal-crumbs">'+[link('#home','← Главная'),...items.map(v=>link(v[0],v[1]))].join('')+'</div>';
+const hero=(title)=>'<div class="portal-hero"><h1>'+title+'</h1>'+emblem+'</div>';
+const entry=(href,label)=>'<a class="entry-button" href="'+href+'">'+label+'<span aria-hidden="true">→</span></a>';
+const level=(kind,l)=>'<button type="button" class="portal-level" data-dest="#'+kind+'-'+l+'">'+name(l)+'</button>';
+const physics={7:['Физические величины и измерения','Строение вещества','Движение и взаимодействие тел','Давление','Работа, мощность и энергия'],8:['Тепловые явления','Электрические явления','Электромагнитные явления','Световые явления'],9:['Законы движения','Механические колебания и волны','Электромагнитное поле','Атомная и ядерная физика'],10:['Механика','Молекулярная физика','Термодинамика','Электростатика','Постоянный ток'],11:['Электродинамика','Колебания и волны','Оптика','Квантовая физика','Атомная и ядерная физика'],oge:['Механика','Тепловые явления','Электрические и магнитные явления','Оптика','Квантовые явления','Экспериментальные задания'],ege:['Механика','Молекулярная физика и термодинамика','Электродинамика','Оптика','Квантовая физика']};
+function show(markup,title){stop();const picker=document.getElementById('picker');if(picker.open)picker.close();main.hidden=true;nav.hidden=true;p.hidden=false;p.innerHTML=markup;document.title=title;p.querySelectorAll('[data-dest]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.dest});window.scrollTo(0,0)}
+function render(){const h=location.hash;const chosen=h.match(/^#(math|physics)-(7|8|9|10|11|oge|ege)$/);const course=h.match(/^#(?:class|exam)-(7|8|9|10|11|oge|ege)-([12])$/);
+if(h==='#home'||(!h&&!/(?:Lesson_|Log_|Power_|Exp_|Der_|Int_)\d+\.html$/i.test(location.pathname))){show('<div class="portal-hero home-logo">'+emblem+'</div><div class="entry-grid">'+entry('#math','Математика')+entry('#physics','Физика')+'</div>','Главная');return}
+if(h==='#math'||h==='#physics'){const kind=h.slice(1),title=kind==='math'?'Математика':'Физика';show(crumbs([])+hero(title)+'<section><h2>Класс и подготовка</h2><div class="portal-levels">'+levels.slice(0,5).map(l=>level(kind,l)).join('')+'</div><div class="portal-exams">'+levels.slice(5).map(l=>level(kind,l)).join('')+'</div></section>',title);return}
+if(chosen){const [,kind,l]=chosen;const label=kind==='math'?'Математика':'Физика';let content=crumbs([['#'+kind,label]])+hero(label+' · '+name(l));if(kind==='math')content+='<div class="entry-grid">'+entry(hash(l,'1'),'Алгебра')+entry(hash(l,'2'),'Геометрия')+'</div>';else content+='<section><h2>Темы</h2><div class="topic-grid">'+physics[l].map(t=>'<div class="topic-card pending"><div><div class="topic-name">'+t+'</div><small>Пока нет уроков</small></div></div>').join('')+'</div></section>';show(content,label+' · '+name(l));return}
+oldRoute();if(!p.hidden){const svg=p.querySelector('.portal-hero svg');if(svg)svg.outerHTML=emblem;const head=p.querySelector('.portal-hero');if(head){const h1=head.querySelector('h1'),desc=head.querySelector('p');if(h1){const group=document.createElement('div');head.prepend(group);group.append(h1);if(desc)group.append(desc)}}const c=p.querySelector('.portal-crumbs');if(course&&c)c.outerHTML=crumbs([['#math','Математика'],['#math-'+course[1],name(course[1])]]);else if(c&&h.startsWith('#unit-'))c.outerHTML=crumbs([['#math','Математика'],['#math-10','10 класс'],['#class-10-1','Алгебра']]);}else if(!nav.hidden&&!nav.querySelector('a[href="#math-10"]')){nav.querySelector('a[href="#home"]').insertAdjacentHTML('afterend',link('#math','Математика')+link('#math-10','10 класс'))}}
+window.onhashchange=render;render();
+})();
+</script>
