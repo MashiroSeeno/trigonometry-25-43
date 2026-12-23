@@ -58,10 +58,30 @@ nav:has(#unit[hidden]){grid-template-columns:auto 1fr auto 46px 46px}
 #floatTop:hover{background:#403f62}
 #floatTop:focus-visible{outline:3px solid #f16f33;outline-offset:3px}
 @media(max-width:1180px){#floatTop{width:46px;min-height:46px;padding:0;right:max(6px,env(safe-area-inset-right))}#floatTop span{display:none}}
-.unitCard+.unitCard+.unitCard+.unitCard+.unitCard{background:#e8e8f8}.derTools{display:flex;justify-content:flex-end;margin:14px 0}.derTools button,#options .derTableButton{background:#fce2a9;color:#393755;border:1px solid #d5b872;font-weight:700}#lgPlot svg[viewBox="0 0 640 355"]{min-width:0}#picker:has(.overflow){width:min(920px,94vw)}#picker .overflow table{min-width:560px}</style><main><header id="lessonStart" tabindex="-1"><nav aria-label="Навигация по курсу">
+.unitCard+.unitCard+.unitCard+.unitCard+.unitCard{background:#e8e8f8}.derTools{display:flex;justify-content:flex-end;margin:14px 0}.derTools button,#options .derTableButton{background:#fce2a9;color:#393755;border:1px solid #d5b872;font-weight:700}#lgPlot svg[viewBox="0 0 640 355"]{min-width:0}#picker:has(.overflow){width:min(920px,94vw)}#picker .overflow table{min-width:560px}.topline{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center}
+.topline .pickerClose{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;justify-self:end;align-self:start;line-height:1;border-radius:12px}
+.topline .pickerClose svg{display:block;width:20px;height:20px;flex-shrink:0;pointer-events:none}
+#menuFormula,.derTools button{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;white-space:normal;min-height:48px;padding:12px 16px;box-sizing:border-box}
+#menuFormula{grid-column:1/-1;width:100%;background:#fce2a9;color:#393755;border:1px solid #d5b872;font-weight:700}
+#menuFormula:hover,.derTools button:hover{background:#595880;color:#fff}
+#menuFormula[hidden],#lessonFormulaWrap[hidden]{display:none}
+.derTools{justify-content:center;margin:15px 0}
+.derTools button{width:min(100%,520px)}
+#picker.refDialog{width:min(980px,94vw)}
+#picker .refBody .refBlock{background:transparent;box-shadow:none;padding:0;border:0;margin:6px 0 22px}
+#picker .refBody h3{margin:14px 0 10px;text-align:left;color:#595880;font-size:19px}
+#picker .refBody table{min-width:540px;width:100%;border-collapse:collapse}
+.refBody td,.refBody th{padding:10px 12px;text-align:center;vertical-align:middle}
+.refBody td:first-child{text-align:left}
+.refBody td:last-child{font-family:system-ui;font-size:14px}
+.refBody table tbody tr:first-child{background:#fff;font-weight:normal}
+.refBody table thead th{background:#cbcbe7;color:#393755}
+.refBody td math{font-size:1.1em}
+.refBody .refNote{font-size:14px;color:#595880}
+@media(max-width:680px){.topline{grid-template-columns:minmax(0,1fr) 44px;gap:9px}.topline h2{font-size:21px}.refBody td,.refBody th{padding:8px}.derTools button,#menuFormula{font-size:14px}}</style><main><header id="lessonStart" tabindex="-1"><nav aria-label="Навигация по курсу">
 <button id="grade" onclick="pick('grade')">10 класс</button><button id="subject" onclick="pick('subject')">Алгебра</button><button id="unit" onclick="pick('unit')">Тригонометрия</button><button id="topics" onclick="pick('topics')">Все темы</button>
 <button onclick="move(-1)" aria-label="Предыдущая тема" title="Предыдущая тема">←</button><button onclick="move(1)" aria-label="Следующая тема" title="Следующая тема">→</button></nav><select hidden id="menu" aria-label="Темы"></select>
-<dialog id="picker" aria-labelledby="pickTitle"><div class="topline"><div><button id="unitBack" type="button" hidden onclick="pick('unit')">← К разделам</button><h2 id="pickTitle"></h2></div><button aria-label="Закрыть" onclick="$('picker').close()">×</button></div><div id="options"></div></dialog><br><small id="chapter"></small><h1 id="title"></h1><svg class="orbit" aria-hidden="true" viewBox="0 0 190 150"><g transform="translate(95 75)"><circle r="57" fill="#CBCBE7"/><path d="M-57 0A57 57 0 0 1 0 -57V0Z" fill="#ACBD6F"/><path d="M0 0V57A57 57 0 0 0 57 0Z" fill="#FCE2A9"/><ellipse rx="89" ry="28" transform="rotate(-29)" stroke="#FDFAE7" stroke-width="2" fill="none"/><circle cx="-73" cy="21" r="8" fill="#F16F33"/><path d="M0 -43L7 -15L29 -29L15 -7L43 0L15 7L29 29L7 15L0 43L-7 15L-29 29L-15 7L-43 0L-15 -7L-29 -29L-7 -15Z" fill="#F16F33"/><circle r="7" fill="#FDFAE7"/></g></svg></header><section id="empty" hidden><h2>Уроки пока не добавлены</h2><button onclick="pick('subject')">Другой раздел</button><button id="return" onclick="location.hash=lastTopic">Вернуться к уроку</button></section>
+<dialog id="picker" aria-labelledby="pickTitle"><div class="topline"><div><button id="unitBack" type="button" hidden onclick="pick('unit')">← К разделам</button><h2 id="pickTitle"></h2></div><button type="button" class="pickerClose" aria-label="Закрыть" onclick="$('picker').close()"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg></button><button type="button" id="menuFormula" class="derTableButton" hidden></button></div><div id="options"></div></dialog><br><small id="chapter"></small><h1 id="title"></h1><svg class="orbit" aria-hidden="true" viewBox="0 0 190 150"><g transform="translate(95 75)"><circle r="57" fill="#CBCBE7"/><path d="M-57 0A57 57 0 0 1 0 -57V0Z" fill="#ACBD6F"/><path d="M0 0V57A57 57 0 0 0 57 0Z" fill="#FCE2A9"/><ellipse rx="89" ry="28" transform="rotate(-29)" stroke="#FDFAE7" stroke-width="2" fill="none"/><circle cx="-73" cy="21" r="8" fill="#F16F33"/><path d="M0 -43L7 -15L29 -29L15 -7L43 0L15 7L29 29L7 15L0 43L-7 15L-29 29L-15 7L-43 0L-15 -7L-29 -29L-7 -15Z" fill="#F16F33"/><circle r="7" fill="#FDFAE7"/></g></svg></header><div class="derTools" id="lessonFormulaWrap"><button id="lessonFormula" type="button" onclick="showReference()">Таблица формул</button></div><section id="empty" hidden><h2>Уроки пока не добавлены</h2><button onclick="pick('subject')">Другой раздел</button><button id="return" onclick="location.hash=lastTopic">Вернуться к уроку</button></section>
 <div id="logPage" hidden></div><div id="trigPage"><div id="before"></div><section><h2><i>05</i>Проверьте на окружности</h2><div class="task" id="demo"></div><div class="demo"><div class="grid"><div><svg id="wheel" viewBox="-206 -206 412 412" aria-label="Перетаскивайте точку на окружности"></svg><div class="big" id="read"></div><div id="turn"></div></div><div>
 <div class="bar"><button id="go">▶ Пуск</button><button id="dir">↺ Против часовой</button><button id="reset">Сначала</button></div>
 <label for="angle">Угол α <span id="av"></span></label><input id="angle" type="range" min="-720" max="720">
@@ -251,12 +271,7 @@ let html='<div class="overflow"><table><thead><tr><th>Функция</th><th>f(x
 let rules=['(u + v)′ = u′ + v′','(u − v)′ = u′ − v′','(Cu)′ = Cu′','(uv)′ = u′v + uv′','(u/v)′ = [(u′v − uv′)/v²], v ≠ 0','(F(g(x)))′ = F′(g(x)) · g′(x)','(u^r)′ = r · u^{r−1} · u′','(ln u)′ = u′/u, u > 0','(a^u)′ = a^u · ln a · u′']
 return html+'<h3>Правила дифференцирования</h3>'+rules.map(x=>'<div class="f">'+derMath(x)+'</div>').join('')+'<p>Для формул с тригонометрическими функциями аргумент измеряется в радианах. При композиции обязательно умножайте на производную внутреннего выражения.</p>'
 }
-function showDerTable(){
-let dialog=$('picker');$('unitBack').hidden=false;$('unitBack').textContent='← К темам';$('unitBack').onclick=()=>pick('ders')
-$('pickTitle').textContent='Таблица производных'
-$('options').innerHTML=tableDer()
-if(!dialog.open)dialog.showModal();dialog.scrollTop=0
-}
+function showDerTable(){showReference("ders")}
 function derControls(slider){
 let i=derNo
 if(i===1)return slider('dx','Точка x',-1.5,1.5,.1,1)+slider('dh','Приращение h',-.9,.9,.03,.6)
@@ -412,7 +427,7 @@ let tbl='<div class="overflow"><table>'+table.split(';').map(r=>'<tr>'+r.split('
 let pair=examples.map(([t,a,b,c,d],i)=>{
 let [ask,q,method,solution,answer]=tasks[i]
 return '<article class="pair"><h3>'+ (i+1)+'. '+t+'</h3><strong>Разобранный пример</strong>'+f(a)+'<b>Ход решения</b>'+p(b)+f(c)+'<div class="hint">'+pretty(d)+'</div><div class="self"><strong>Попробуйте самостоятельно</strong>'+p(ask)+f(q)+'<details><summary>Проверить ответ</summary>'+p(answer)+'</details><details><summary>Посмотреть решение</summary>'+p(method)+f(solution)+p('Ответ. '+answer)+'</details></div></article>'})
-$('logPage').innerHTML='<div class="power">'+(derNo?'<div class="derTools"><button onclick="showDerTable()">Таблица производных и формулы</button></div>':'')+sec(1,first,p(p1)+f(f1))+sec(2,'Главное правило','<div class="hint">'+pretty(note)+'</div>'+f(f2))+sec(3,second,p(p2)+f(f3)+p(p3))+sec(4,third,p(p4)+f(f4)+p(p5)+f(f5))+sec(5,pretty(lab),model)+sec(6,'Справочная таблица',tbl)+sec(7,how,'<ol>'+steps.map(x=>'<li>'+pretty(x)+'</li>').join('')+'</ol><div class="warn"><b>Типичная ошибка</b>'+p(warn)+'</div>')+sec(8,'Базовые примеры и практика',pair[0]+pair[1])+sec(9,'Применение правил',pair[2]+pair[3])+sec(10,'Что нужно запомнить',f(f2)+p(tip))+'</div>'
+$('logPage').innerHTML='<div class="power">'+sec(1,first,p(p1)+f(f1))+sec(2,'Главное правило','<div class="hint">'+pretty(note)+'</div>'+f(f2))+sec(3,second,p(p2)+f(f3)+p(p3))+sec(4,third,p(p4)+f(f4)+p(p5)+f(f5))+sec(5,pretty(lab),model)+sec(6,'Справочная таблица',tbl)+sec(7,how,'<ol>'+steps.map(x=>'<li>'+pretty(x)+'</li>').join('')+'</ol><div class="warn"><b>Типичная ошибка</b>'+p(warn)+'</div>')+sec(8,'Базовые примеры и практика',pair[0]+pair[1])+sec(9,'Применение правил',pair[2]+pair[3])+sec(10,'Что нужно запомнить',f(f2)+p(tip))+'</div>'
 $('logPage').oninput=derNo?drawDer:expNo?drawExp:drawPow;derNo?drawDer():expNo?drawExp():drawPow();scrollTo(0,0)
 }
 function lessonLog(){
@@ -468,10 +483,70 @@ $('lgRead').innerHTML=msg.replaceAll('1/2',notation('1/2'));$('lgPlot').innerHTM
 
 const areas=['','Алгебра','Геометрия']
 let grade=10,area=1,lastTopic=21
+const refData={"trig":[["Перевод углов и окружность",[["Градусы в радианы","α_{рад}=α_{град}·F{π}{180}","360° = 2π рад"],["Радианы в градусы","α_{град}=α_{рад}·F{180°}{π}","180° = π рад"],["Длина дуги","l=Rα","α — угол в радианах"],["Площадь сектора","S=F{R^2α}{2}","α — угол в радианах, α ≥ 0"],["Координаты точки","P=(cos α;sin α)","Единичная окружность"]]],["Основные тождества",[["Тангенс","tg α=F{sin α}{cos α}","cos α ≠ 0"],["Котангенс","ctg α=F{cos α}{sin α}","sin α ≠ 0"],["Основное тождество","sin^2 α+cos^2 α=1","Любой α"],["Произведение","tg α·ctg α=1","sin α · cos α ≠ 0"],["Тангенс","1+tg^2 α=F{1}{cos^2 α}","cos α ≠ 0"],["Котангенс","1+ctg^2 α=F{1}{sin^2 α}","sin α ≠ 0"]]],["Чётность, периодичность",[["Синус","sin(−α)=−sin α","Период 2π"],["Косинус","cos(−α)=cos α","Период 2π"],["Тангенс","tg(−α)=−tg α","Период π"],["Котангенс","ctg(−α)=−ctg α","Период π"],["Приведение","sin(F{π}{2}−α)=cos α","Аналогично cos(π/2 − α) = sin α"],["Приведение","sin(π−α)=sin α","cos(π − α) = −cos α"],["Приведение","sin(π+α)=−sin α","cos(π + α) = −cos α"],["Приведение","tg(π+α)=tg α","При существовании выражений"]]],["Сложение и разность углов",[["Синус суммы","sin(α±β)=sin α cos β±cos α sin β","Верхний знак для суммы"],["Косинус суммы","cos(α±β)=cos α cos β∓sin α sin β","Верхний знак для суммы"],["Тангенс суммы","tg(α±β)=F{tg α±tg β}{1∓tg α tg β}","Все выражения определены"]]],["Двойной и половинный угол",[["Синус","sin(2α)=2sin α cos α",""],["Косинус","cos(2α)=cos^2 α−sin^2 α=1−2sin^2 α=2cos^2 α−1",""],["Тангенс","tg(2α)=F{2tg α}{1−tg^2 α}","При существовании обеих частей"],["Половина","sin^2(F{α}{2})=F{1−cos α}{2}","Знак корня по четверти"],["Половина","cos^2(F{α}{2})=F{1+cos α}{2}","Знак корня по четверти"],["Половина","tg(F{α}{2})=F{sin α}{1+cos α}","cos α ≠ −1"]]],["Преобразование суммы и произведения",[["Сумма синусов","sin α+sin β=2sin(F{α+β}{2})cos(F{α−β}{2})",""],["Разность синусов","sin α−sin β=2cos(F{α+β}{2})sin(F{α−β}{2})",""],["Сумма косинусов","cos α+cos β=2cos(F{α+β}{2})cos(F{α−β}{2})",""],["Разность косинусов","cos α−cos β=−2sin(F{α+β}{2})sin(F{α−β}{2})",""],["Синусы","sin α sin β=F{cos(α−β)−cos(α+β)}{2}",""],["Косинусы","cos α cos β=F{cos(α−β)+cos(α+β)}{2}",""],["Синус и косинус","sin α cos β=F{sin(α+β)+sin(α−β)}{2}",""]]],["Простейшие уравнения",[["Синус","sin x=a⇒x=(−1)^k arcsin a+πk","|a| ≤ 1, k ∈ ℤ"],["Косинус","cos x=a⇒x=±arccos a+2πk","|a| ≤ 1, k ∈ ℤ"],["Тангенс","tg x=a⇒x=arctg a+πk","a ∈ ℝ, k ∈ ℤ"],["Котангенс","ctg x=a⇒x=arcctg a+πk","a ∈ ℝ, k ∈ ℤ"]]],["Производные",[["Синус","(sin x)′=cos x","x в радианах"],["Косинус","(cos x)′=−sin x","x в радианах"],["Тангенс","(tg x)′=F{1}{cos^2 x}","cos x ≠ 0"],["Котангенс","(ctg x)′=−F{1}{sin^2 x}","sin x ≠ 0"]]]],"logs":[["Определение и ограничения",[["Определение","log_a b=c⇔a^c=b","a > 0, a ≠ 1, b > 0"],["Нуль","log_a 1=0",""],["Единица","log_a a=1",""],["Основное тождество","a^{log_a b}=b","b > 0"],["Обратное тождество","log_a(a^x)=x","x ∈ ℝ"],["Десятичный","lg x=log_{10}x","x > 0"],["Натуральный","ln x=log_e x","x > 0"]]],["Свойства логарифмов",[["Произведение","log_a(uv)=log_a u+log_a v","u, v > 0"],["Частное","log_a(F{u}{v})=log_a u−log_a v","u, v > 0"],["Степень","log_a(u^r)=r log_a u","u > 0, r ∈ ℝ"],["Корень","log_a(N{n}{u})=F{1}{n}log_a u","u > 0, n ≥ 2"],["Переход","log_a b=F{log_c b}{log_c a}","c > 0, c ≠ 1"],["Обратное основание","log_{1/a} b=−log_a b",""],["Обмен основания и аргумента","log_a b=F{1}{log_b a}","b ≠ 1"]]],["Уравнения и неравенства",[["Уравнение","log_a f(x)=c⇔f(x)=a^c","Учитываем ОДЗ"],["Уравнение","log_a f(x)=log_a g(x)⇔f(x)=g(x)>0","Оба аргумента положительны"],["Возрастающая функция","log_a u>log_a v⇔u>v","a > 1, u,v > 0"],["Убывающая функция","log_a u>log_a v⇔u<v","0 < a < 1, u,v > 0"],["Свойства графика","y=log_a x","D: x > 0; E: ℝ; точка (1; 0); асимптота x = 0"]]],["Производные",[["Натуральный","(ln x)′=F{1}{x}","x > 0"],["Произвольное основание","(log_a x)′=F{1}{x ln a}","x > 0"],["Сложная функция","(ln u)′=F{u′}{u}","u > 0"],["Сложная функция","(log_a u)′=F{u′}{u ln a}","u > 0"]]]],"powers":[["Свойства целых степеней",[["Произведение","a^m·a^n=a^{m+n}",""],["Частное","F{a^m}{a^n}=a^{m−n}","a ≠ 0"],["Степень степени","(a^m)^n=a^{mn}",""],["Произведение","(ab)^n=a^n b^n",""],["Частное","(F{a}{b})^n=F{a^n}{b^n}","b ≠ 0"],["Нулевая степень","a^0=1","a ≠ 0"],["Отрицательная степень","a^{−n}=F{1}{a^n}","a ≠ 0"]]],["Дробная степень и корни",[["Дробный показатель","a^{F{m}{n}}=N{n}{a^m}","a > 0, n ≥ 2"],["Определение","N{n}{a}=b⇒b^n=a","a ≥ 0, b ≥ 0 для арифметического корня"],["Произведение","N{n}{ab}=N{n}{a}·N{n}{b}","a,b ≥ 0"],["Частное","N{n}{F{a}{b}}=F{N{n}{a}}{N{n}{b}}","a ≥ 0, b > 0"],["Вложенный корень","N{m}{N{n}{a}}=N{mn}{a}","a ≥ 0"],["Чётный показатель","N{2n}{a^{2n}}=|a|","a ∈ ℝ"],["Нечётный показатель","N{2n+1}{a^{2n+1}}=a","a ∈ ℝ"]]],["Иррациональные уравнения и неравенства",[["Уравнение","R{A}=B⇔A=B^2, B≥0",""],["Нечётный корень","N{3}{A}=B⇔A=B^3",""],["Два корня","R{A}=R{B}⇔A=B≥0",""],["Меньше","R{A}<B⇔0≤A<B^2, B>0",""],["Не больше","R{A}≤B⇔0≤A≤B^2, B≥0",""],["Больше при B ≥ 0","R{A}>B⇔A>B^2","Если B < 0, достаточно A ≥ 0"],["Не меньше при B ≥ 0","R{A}≥B⇔A≥B^2","Если B < 0, достаточно A ≥ 0"]]],["Производные",[["Степень","(x^r)′=r x^{r−1}","На интервалах дифференцируемости"],["Корень","(R{x})′=F{1}{2R{x}}","x > 0"],["Корень n-й степени","(N{n}{x})′=F{1}{n(N{n}{x})^{n−1}}","x > 0"],["Обратная величина","(F{1}{x})′=−F{1}{x^2}","x ≠ 0"]]]],"exps":[["Свойства функции",[["Определение","y=a^x","a > 0, a ≠ 1"],["Область определения","x∈ℝ",""],["Множество значений","y>0",""],["Основные точки","a^0=1, a^1=a, a^{−1}=F{1}{a}","Асимптота y = 0"],["Возрастание","a>1⇒a^u>a^v⇔u>v",""],["Убывание","0<a<1⇒a^u>a^v⇔u<v",""],["Сдвиг","y=a^{x−h}+k","Асимптота y = k; опорная точка (h; 1+k)"],["Обратная функция","y=a^x⇔x=log_a y","y > 0"]]],["Свойства степеней",[["Произведение","a^u·a^v=a^{u+v}",""],["Частное","F{a^u}{a^v}=a^{u−v}",""],["Степень степени","(a^u)^v=a^{uv}",""],["Обратное основание","(F{1}{a})^x=a^{−x}",""],["Общий множитель","a^{x+m}+a^x=a^x(a^m+1)",""],["Замена","a^{2x}=(a^x)^2","t = a^x > 0"]]],["Уравнения и неравенства",[["Одинаковое основание","a^{f(x)}=a^{g(x)}⇔f(x)=g(x)",""],["Разные основания","a^x=b⇔x=log_a b","b > 0; при b ≤ 0 решений нет"],["Растущая функция","a^{f(x)}≥a^{g(x)}⇔f(x)≥g(x)","a > 1"],["Убывающая функция","a^{f(x)}≥a^{g(x)}⇔f(x)≤g(x)","0 < a < 1"],["Сравнение с нулём","a^x>0","Для любого действительного x"]]],["Производные",[["Экспонента","(e^x)′=e^x",""],["Показательная","(a^x)′=a^x ln a",""],["Сложная экспонента","(e^u)′=e^u·u′",""],["Сложная показательная","(a^u)′=a^u ln a·u′",""]]]]}
+function formulaMath(input){
+let pos=0,source=input.replaceAll('log_{1/a}','log_{F{1}{a}}')
+const escape=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),row=x=>'<mrow>'+x+'</mrow>'
+function group(){if(source[pos]==='{'){pos++;return row(seq('}'))}return atom()}
+function atom(){
+let x=source[pos++],m
+if((x==='F'||x==='N'||x==='R')&&source[pos]==='{'){
+let a=group()
+m=x==='F'?'<mfrac>'+a+group()+'</mfrac>':x==='N'?'<mroot>'+group()+a+'</mroot>':'<msqrt>'+a+'</msqrt>'
+}else if(x==='('){m=row('<mo>(</mo>'+seq(')')+'<mo>)</mo>')}
+else if(x===' '){m='<mspace width=".18em"/>'}
+else if(/\d/.test(x)){while(/\d/.test(source[pos]||''))x+=source[pos++];m='<mn>'+x+'</mn>'}
+else if(/[a-z]/.test(x)){let z=source.slice(pos-1).match(/^(?:arcsin|arccos|arcctg|arctg|sin|cos|ctg|tg|log|ln|lg)/);if(z){x=z[0];pos+=x.length-1;m='<mi mathvariant="normal">'+x+'</mi>'}else m='<mi>'+x+'</mi>'}
+else if(/[A-Zα-ωА-Яа-яё]/.test(x))m='<mi>'+x+'</mi>'
+else m='<mo>'+escape(x)+'</mo>'
+while(pos<source.length&&(source[pos]==='^'||source[pos]==='_')){let op=source[pos++],arg=group();m=(op==='^'?'<msup>':'<msub>')+m+arg+(op==='^'?'</msup>':'</msub>')}
+return m
+}
+function seq(end){let result='';while(pos<source.length){if(source[pos]===end){pos++;break}result+=atom()}return result}
+return '<math displaystyle="true">'+row(seq(''))+'</math>'
+}
+function refSection(){return derNo?'ders':expNo?'exps':powNo?'powers':logNo?'logs':'trig'}
+const refTitles={trig:'Таблица тригонометрических формул',logs:'Таблица логарифмических формул',powers:'Таблица формул степеней и корней',exps:'Таблица формул показательной функции',ders:'Таблица производных и формулы'}
+function refGrid(title,heads,rows,render){
+return '<section class="refBlock"><h3>'+title+'</h3><div class="overflow"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+render(v,i)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>'
+}
+function referenceHTML(u){
+if(u==='ders')return '<div class="refBody">'+tableDer()+'</div>'
+let data=refData[u],html=''
+if(u==='trig'){
+let angles=['0°','30°','45°','60°','90°','120°','135°','150°','180°','210°','225°','240°','270°','300°','315°','330°','360°']
+let rad=['0','F{π}{6}','F{π}{4}','F{π}{3}','F{π}{2}','F{2π}{3}','F{3π}{4}','F{5π}{6}','π','F{7π}{6}','F{5π}{4}','F{4π}{3}','F{3π}{2}','F{5π}{3}','F{7π}{4}','F{11π}{6}','2π']
+let sn=['0','F{1}{2}','F{R{2}}{2}','F{R{3}}{2}','1','F{R{3}}{2}','F{R{2}}{2}','F{1}{2}','0','−F{1}{2}','−F{R{2}}{2}','−F{R{3}}{2}','−1','−F{R{3}}{2}','−F{R{2}}{2}','−F{1}{2}','0']
+let cs=['1','F{R{3}}{2}','F{R{2}}{2}','F{1}{2}','0','−F{1}{2}','−F{R{2}}{2}','−F{R{3}}{2}','−1','−F{R{3}}{2}','−F{R{2}}{2}','−F{1}{2}','0','F{1}{2}','F{R{2}}{2}','F{R{3}}{2}','1']
+let tg=['0','F{R{3}}{3}','1','R{3}','—','−R{3}','−1','−F{R{3}}{3}','0','F{R{3}}{3}','1','R{3}','—','−R{3}','−1','−F{R{3}}{3}','0']
+let ct=['—','R{3}','1','F{R{3}}{3}','0','−F{R{3}}{3}','−1','−R{3}','—','R{3}','1','F{R{3}}{3}','0','−F{R{3}}{3}','−1','−R{3}','—']
+html+=refGrid('Точные значения',['Градусы','Радианы','sin','cos','tg','ctg'],angles.map((a,i)=>[a,rad[i],sn[i],cs[i],tg[i],ct[i]]),(v,i)=>i===0?v:formulaMath(v))+'<p class="refNote">Прочерк означает, что функция не определена.</p>'
+html+=refGrid('Знаки по четвертям',['Четверть','sin','cos','tg','ctg'],[['I','+','+','+','+'],['II','+','−','−','−'],['III','−','−','+','+'],['IV','−','+','−','−']],v=>v)
+html+=refGrid('Область определения и значения',['Функция','Допустимые x','Значения','Период'],[['sin x','ℝ','[−1; 1]','2π'],['cos x','ℝ','[−1; 1]','2π'],['tg x','x ≠ F{π}{2}+πk','ℝ','π'],['ctg x','x ≠ πk','ℝ','π']],v=>formulaMath(v))
+}
+html+=data.map(([title,rows])=>refGrid(title,['Правило','Формула','Условия / пояснение'],rows,(v,i)=>i===1?formulaMath(v):v)).join('')
+if(u==='powers')html+='<p class="refNote">Для целых степеней все исходные выражения должны быть определены. Для отрицательных показателей исключаем нулевые основания. При иррациональных показателях основание положительно.</p>'
+if(u==='logs'||u==='exps')html+='<p class="refNote">Во всех формулах основание a > 0 и a ≠ 1. При неравенствах учитывайте направление монотонности, а при логарифмах — положительность аргументов.</p>'
+return '<div class="refBody">'+html+'</div>'
+}
+function showReference(u=refSection()){
+let dialog=$('picker');$('menuFormula').hidden=true;$('unitBack').hidden=false;$('unitBack').textContent='← К темам';$('unitBack').onclick=()=>pick(u)
+$('pickTitle').textContent=refTitles[u]
+$('options').innerHTML=referenceHTML(u)
+dialog.classList.add('refDialog')
+if(!dialog.open)dialog.showModal();dialog.scrollTop=0
+$('unitBack').focus({preventScroll:true})
+}
+function referenceButton(type){
+let key=type==='topics'?'trig':type,button=$('menuFormula')
+button.hidden=!Object.hasOwn(refTitles,key)
+if(!button.hidden){button.textContent=refTitles[key];button.onclick=()=>showReference(key)}
+}
 function pick(type){$('unitBack').textContent='← К разделам';$('unitBack').onclick=()=>pick('unit');if(type==='topics'&&derNo)type='ders';if(type==='topics'&&expNo)type='exps';if(type==='topics'&&powNo)type='powers';if(type==='topics'&&logNo)type='logs'
 let dialog=$('picker'),options=$('options')
 $('unitBack').hidden=!['topics','trig','logs','powers','exps','ders'].includes(type)
 options.replaceChildren()
+dialog.classList.remove("refDialog");referenceButton(type)
 $('pickTitle').textContent=type==='grade'?'Выберите класс':type==='subject'?grade+' класс · Разделы':type==='unit'?'10 класс · Алгебра':type==='ders'?'Пределы и производные · 10 тем':type==='exps'?'Показательная функция · 4 темы':type==='powers'?'Степени и корни · 7 тем':type==='logs'?'Логарифмы · 6 тем':'Тригонометрия · 23 темы'
 function add(label,info,current,target,index){
 let el=document.createElement('button')
@@ -483,7 +558,7 @@ options.append(el)
 if(type==='grade')for(let g=7;g<=11;g++)add(g+' класс',g===10?'5 разделов по алгебре':'Пока нет уроков',grade===g,'class-'+g+'-1')
 if(type==='subject')areas.forEach((v,i)=>{if(!i)return;let ready=i===1&&grade===10;add(v,ready?'5 разделов':'Пока нет уроков',i===area,ready?'unit':'class-'+grade+'-'+i)})
 if(type==='unit'){add('Тригонометрия','23 темы',!logNo&&!powNo&&!expNo&&!derNo,'trig',1);add('Логарифмы','6 тем',!!logNo,'logs',2);add('Степени и корни','7 тем',!!powNo,'powers',3);add('Показательная функция','4 темы',!!expNo,'exps',4);add('Пределы и производные','10 тем',!!derNo,'ders',5)}
-if(type==='ders'){let btn=document.createElement('button');btn.className='derTableButton';btn.textContent='Таблица производных и формулы';btn.onclick=showDerTable;options.append(btn);ders.forEach((v,i)=>add(v[0],i===9?'Повышенный уровень':'',derNo===i+1,'der-'+(i+1),i+1))}
+if(type==='ders'){ders.forEach((v,i)=>add(v[0],i===9?'Повышенный уровень':'',derNo===i+1,'der-'+(i+1),i+1))}
 if(type==='exps')exps.forEach((v,i)=>add(v[0],'',expNo===i+1,'exp-'+(i+1),i+1))
 if(type==='powers')powers.forEach((v,i)=>add(v[0],'',powNo===i+1,'power-'+(i+1),i+1))
 if(type==='logs')logs.forEach((v,i)=>add(v[0],'',logNo===i+1,'log-'+(i+1),i+1))
@@ -511,7 +586,7 @@ $('chapter').textContent=grade+' КЛАСС';document.title=$('title').textConte
 scrollTo(0,0);return true}
 return false}
 const defaultLog=2
-function openLesson(){stop();derNo=Number(location.hash.match(/^#der-(10|[1-9])$/)?.[1]||(!location.hash?defaultDer:0));expNo=Number(location.hash.match(/^#exp-([1-4])$/)?.[1]||(!location.hash?defaultExp:0));powNo=Number(location.hash.match(/^#power-([1-7])$/)?.[1]||(!location.hash?defaultPower:0));logNo=Number(location.hash.match(/^#log-([1-6])$/)?.[1]||(!location.hash?defaultLog:0));$('trigPage').hidden=!!(derNo||expNo||logNo||powNo);$('logPage').hidden=!(derNo||expNo||logNo||powNo);$('unit').textContent=derNo?'Пределы и производные':expNo?'Показательная функция':powNo?'Степени и корни':logNo?'Логарифмы':'Тригонометрия';if(catalog())return;if(derNo){lastTopic='der-'+derNo;lessonLog();return}if(expNo){lastTopic='exp-'+expNo;lessonLog();return}if(powNo){lastTopic='power-'+powNo;lessonLog();return}if(logNo){lastTopic='log-'+logNo;lessonLog();return}n=Number(location.hash.slice(1))||startTopic;if(!Number.isInteger(n)||n<21||n>43)n=21;menu.value=n;lastTopic=n
+function openLesson(){stop();derNo=Number(location.hash.match(/^#der-(10|[1-9])$/)?.[1]||(!location.hash?defaultDer:0));expNo=Number(location.hash.match(/^#exp-([1-4])$/)?.[1]||(!location.hash?defaultExp:0));powNo=Number(location.hash.match(/^#power-([1-7])$/)?.[1]||(!location.hash?defaultPower:0));logNo=Number(location.hash.match(/^#log-([1-6])$/)?.[1]||(!location.hash?defaultLog:0));$('trigPage').hidden=!!(derNo||expNo||logNo||powNo);$('logPage').hidden=!(derNo||expNo||logNo||powNo);$('unit').textContent=derNo?'Пределы и производные':expNo?'Показательная функция':powNo?'Степени и корни':logNo?'Логарифмы':'Тригонометрия';$('lessonFormula').textContent=refTitles[refSection()];$('lessonFormulaWrap').hidden=/^#class-/.test(location.hash);if(catalog())return;if(derNo){lastTopic='der-'+derNo;lessonLog();return}if(expNo){lastTopic='exp-'+expNo;lessonLog();return}if(powNo){lastTopic='power-'+powNo;lessonLog();return}if(logNo){lastTopic='log-'+logNo;lessonLog();return}n=Number(location.hash.slice(1))||startTopic;if(!Number.isInteger(n)||n<21||n>43)n=21;menu.value=n;lastTopic=n
 if(n<25)early();else{let [t,u,f,b,q,r,v,w]=data[n-24],[d,e,j,k,l]=more[n-24]
 let [pair,cap,expl,der,eq,proof,table,head,task,step,calc,step2,ans,end,tip]=ext[n-25]
 document.title='Тема '+(n-20)+' · '+t
