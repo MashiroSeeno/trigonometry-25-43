@@ -1167,3 +1167,26 @@ mountPDF();
 window.addEventListener('DOMContentLoaded',mountPDF);
 })();
 </script>
+
+<style id="reference-render-style">
+#portal .pdf-reference-actions a:first-child{color:#FDFAE7!important;background:#595880!important}#portal .pdf-reference-actions a:first-child:hover{color:#393755!important;background:#FCE2A9!important}#portal .pdf-reference-actions a:last-child{color:#393755!important}
+.pdf-render-wrap{background:#eeedf6;border:1px solid #CBCBE7;border-radius:12px;padding:12px;min-width:0}.pdf-render-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pdf-render-nav button{min-width:44px;color:#595880}.pdf-render-nav span{font-size:14px;font-weight:700}.pdf-render-stage{overflow:auto;text-align:center;border-radius:6px;max-width:100%;background:#fff}.pdf-render-stage canvas{display:block;width:100%;height:auto;margin:auto}.pdf-render-status{text-align:center;padding:20px;color:#595880}.pdf-render-wrap .pdf-render-status[hidden]{display:none!important}.pdf-render-wrap .pdf-render-nav[hidden]{display:none!important}
+@media(max-width:600px){.pdf-render-wrap{padding:7px}.pdf-render-nav{gap:5px}.pdf-render-nav button{font-size:13px;padding:7px}}
+</style>
+<script id="reference-render-script">
+(()=>{
+const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+let libPromise;
+function attach(){
+ const panel=document.querySelector('#portal .pdf-reference-viewer');if(!panel||panel.querySelector('.pdf-render-wrap'))return;
+ const frame=panel.querySelector('iframe');if(!frame)return;const url=frame.getAttribute('src').split('#')[0];frame.remove();
+ const wrap=document.createElement('div');wrap.className='pdf-render-wrap';wrap.innerHTML='<div class="pdf-render-status" role="status">Загрузка документа…</div><div class="pdf-render-nav" hidden><button type="button" class="pdf-prev" aria-label="Предыдущая страница">←</button><span class="pdf-page"></span><button type="button" class="pdf-next" aria-label="Следующая страница">→</button></div><div class="pdf-render-stage"><canvas hidden aria-label="Страница PDF"></canvas></div>';panel.querySelector('.pdf-reference-actions').after(wrap);
+ const status=wrap.querySelector('.pdf-render-status'), nav=wrap.querySelector('.pdf-render-nav'), canvas=wrap.querySelector('canvas'), prev=wrap.querySelector('.pdf-prev'), next=wrap.querySelector('.pdf-next'), label=wrap.querySelector('.pdf-page');let doc,n=1,busy=false;
+ function fallback(){if(!wrap.isConnected)return;status.hidden=false;status.textContent='Встроенный просмотр недоступен. Откройте или скачайте PDF с помощью кнопок выше.';nav.hidden=true;canvas.hidden=true;}
+ async function draw(){if(busy||!doc||!wrap.isConnected)return;busy=true;prev.disabled=next.disabled=true;try{const page=await doc.getPage(n);if(!wrap.isConnected)return;const natural=page.getViewport({scale:1});const width=Math.max(260,wrap.querySelector('.pdf-render-stage').clientWidth);const scale=Math.min(3,Math.max(1,width/natural.width)*Math.min(2,window.devicePixelRatio||1));const viewport=page.getViewport({scale});canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;canvas.hidden=false;status.hidden=true;nav.hidden=false;label.textContent='Страница '+n+' из '+doc.numPages;prev.disabled=n<=1;next.disabled=n>=doc.numPages;}catch(e){fallback()}finally{busy=false}}
+ prev.addEventListener('click',()=>{if(!busy&&n>1){n--;draw()}});next.addEventListener('click',()=>{if(!busy&&doc&&n<doc.numPages){n++;draw()}});
+ (async()=>{try{libPromise=libPromise||import(base+'pdf.min.mjs');const pdfjs=await Promise.race([libPromise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),12000))]);pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';doc=await Promise.race([pdfjs.getDocument({url,isEvalSupported:false}).promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('timeout')),18000))]);await draw()}catch(e){fallback()}})();
+}
+const old=window.onhashchange;window.onhashchange=function(e){if(old)old.call(this,e);attach()};attach();
+})();
+</script>
