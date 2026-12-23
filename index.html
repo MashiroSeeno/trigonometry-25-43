@@ -1044,3 +1044,25 @@ if(h==='#math'||h==='#physics'){school(h.slice(1));return}if(classM){old();const
 window.onhashchange=route;route();
 })();
 </script>
+
+<style id="lesson-return-links-v5">
+#lessonNav.course-backbar,#portal .portal-crumbs.course-backbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+#lessonNav.course-backbar a,#portal .portal-crumbs.course-backbar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;min-height:44px;background:white;color:#393755;border:1px solid var(--edge);border-radius:11px;text-align:center;font-weight:650;line-height:1.3;text-decoration:none}
+#lessonNav.course-backbar a.primary,#portal .portal-crumbs.course-backbar a.primary{background:var(--honey);border-color:#e4c47d;font-weight:700}
+#lessonNav.course-backbar a.home-link,#portal .portal-crumbs.course-backbar a.home-link{margin-left:auto;background:var(--lilac)}
+#lessonNav.course-backbar a:hover,#portal .portal-crumbs.course-backbar a:hover{background:var(--leaf);border-color:var(--ink);color:#393755}
+#lessonNav.course-backbar a:focus-visible,#portal .portal-crumbs.course-backbar a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#lessonNav.course-backbar svg,#portal .portal-crumbs.course-backbar svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor}
+@media(max-width:600px){#lessonNav.course-backbar,#portal .portal-crumbs.course-backbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#lessonNav.course-backbar a,#portal .portal-crumbs.course-backbar a{font-size:13px;padding:8px 6px;min-width:0}#lessonNav.course-backbar a.home-link,#portal .portal-crumbs.course-backbar a.home-link{margin:0}}
+@media print{#lessonNav.course-backbar{display:none!important}}
+</style>
+<script id="lesson-return-links-v5-script">
+(function(){
+const nav=document.getElementById('lessonNav'),p=document.getElementById('portal'),old=window.onhashchange;
+const arrow='<svg viewBox="0 0 24 24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>';
+const house='<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>';
+const link=(href,text,cls='',icon='')=>'<a class="'+cls+'" href="'+href+'">'+icon+text+'</a>';
+function route(){old();if(!nav.hidden){const section=nav.querySelector('a[href^="#unit-"]')?.getAttribute('href');if(section){nav.classList.add('course-backbar');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Возврат к учебным материалам');nav.innerHTML=link(section,'К темам','primary',arrow)+link('#class-10-1','К разделам')+link('#math','К выбору класса')+link('#home','Главная','home-link',house)}}else if(location.hash.startsWith('#unit-')){const crumbs=p.querySelector('.portal-crumbs');if(crumbs){crumbs.classList.add('course-backbar');crumbs.setAttribute('role','navigation');crumbs.setAttribute('aria-label','Возврат из списка тем');crumbs.innerHTML=link('#class-10-1','К разделам','primary',arrow)+link('#math','К выбору класса')+link('#home','Главная','home-link',house)}}}
+window.onhashchange=route;route();
+})();
+</script>
