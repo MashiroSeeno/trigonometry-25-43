@@ -1216,3 +1216,5 @@ function enhance(){const p=document.querySelector('#portal');if(!p||p.hidden)ret
 document.addEventListener('click',e=>{const target=e.target.closest?.('[data-exam-pdf]');if(!target)return;e.preventDefault();showPDF(target.dataset.examPdf,target)});const old=window.onhashchange;window.onhashchange=function(e){const dlg=document.querySelector('.exam-reference-dialog');if(dlg)dlg.close();if(old)old.call(this,e);enhance()};enhance();
 })();
 </script>
+
+<script src="./geometry-course.js"></script>
