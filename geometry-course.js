@@ -87,7 +87,7 @@ const css=`
 #portal .geo-read{background:#e9efcf;border-radius:10px;padding:11px 13px;color:#3e4b22;font-weight:600;font-size:15px;margin-top:8px}#portal .geo-sub{font-size:13px;color:#595880}
 #portal .geo-example{border-left:4px solid #CBCBE7;padding:8px 14px;margin:12px 0}#portal .geo-error{background:#fff3dd;border-left:4px solid #F16F33;border-radius:10px;padding:15px;margin:10px 0}#portal .geo-practice{background:#f0f3df;border-radius:12px;padding:16px}#portal .geo-lesson summary{cursor:pointer;color:#595880;font-weight:700}#portal .geo-lesson ol{padding-left:22px}
 #portal .geo-move{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:12px 0}#portal .geo-move a,#portal button.geo-refs{display:inline-flex;min-height:44px;align-items:center;justify-content:center;text-align:center;padding:10px 15px;border-radius:12px;background:#FCE2A9;border:1px solid #e1c88d;color:#393755!important;font-weight:700;text-decoration:none}#portal .geo-move a:hover,#portal button.geo-refs:hover{background:#595880;color:#FCE2A9!important}
-@media(max-width:600px){#portal .geo-grid{grid-template-columns:1fr}#portal .geo-ranges{grid-template-columns:1fr}#portal .geo-stage{aspect-ratio:1.1}#portal .geo-demo{padding:8px}#portal .geo-move a{flex:1}#portal .geo-card{min-height:90px}}
+@media(max-width:600px){#portal .geo-grid{grid-template-columns:1fr}#portal .geo-ranges{grid-template-columns:1fr}#portal .geo-stage{aspect-ratio:900/650}#portal .geo-demo{padding:8px}#portal .geo-move a{flex:1}#portal .geo-card{min-height:90px}}
 `;
 const style=document.createElement('style');style.textContent=css;document.head.append(style);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -105,10 +105,10 @@ function lesson(c,n){const l=c.lessons[n-1];if(!l)return unit(c);const link=i=>'
 const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,s)=>a.map(v=>v*s), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>Math.hypot(...a), unitv=a=>mul(a,1/(norm(a)||1)), mix=(a,b,t)=>add(a,mul(sub(b,a),t));
 const cube={v:[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],f:[[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]],labels:['A','B','C','D','A₁','B₁','C₁','D₁']};
 function ring(n,r,z){return Array.from({length:n},(_,i)=>[r*Math.cos(2*Math.PI*i/n+Math.PI/4),r*Math.sin(2*Math.PI*i/n+Math.PI/4),z])}
-function solid(n,r1,r2,z=1){const v=ring(n,r1,-z),f=[Array.from({length:n},(_,i)=>i).reverse()];if(r2===0){v.push([0,0,z]);for(let i=0;i<n;i++)f.push([i,(i+1)%n,n]);}else{v.push(...ring(n,r2,z));f.push(Array.from({length:n},(_,i)=>i+n));for(let i=0;i<n;i++)f.push([i,(i+1)%n,(i+1)%n+n,i+n]);}return{v,f,labels:n<=6?v.map((p,i)=>i<n?String.fromCharCode(65+i):r2===0?'S':String.fromCharCode(65+i-n)+'₁'):[]}}
+function solid(n,r1,r2,z=1){const v=ring(n,r1,-z),f=[Array.from({length:n},(_,i)=>i).reverse()];if(r2===0){v.push([0,0,z]);for(let i=0;i<n;i++)f.push([i,(i+1)%n,n]);}else{v.push(...ring(n,r2,z));f.push(Array.from({length:n},(_,i)=>i+n));for(let i=0;i<n;i++)f.push([i,(i+1)%n,(i+1)%n+n,i+n]);}return{v,f,surface:n>6?{type:'revolution',r1,r2,z}:null,labels:n<=6?v.map((p,i)=>i<n?String.fromCharCode(65+i):r2===0?'S':String.fromCharCode(65+i-n)+'₁'):[]}}
 const tetra={v:[[-1,-.8,-.85],[1,-.8,-.85],[0,1,-.85],[0,0,1.05]],f:[[0,2,1],[0,1,3],[1,2,3],[2,0,3]],labels:['A','B','C','D']};
 const oct={v:[[1.3,0,0],[-1.3,0,0],[0,1.3,0],[0,-1.3,0],[0,0,1.3],[0,0,-1.3]],f:[[4,0,2],[4,2,1],[4,1,3],[4,3,0],[5,2,0],[5,1,2],[5,3,1],[5,0,3]],labels:['A','B','C','D','S','T']};
-function sphere(r=1.1){let v=[],f=[],lat=12,n=24;for(let j=0;j<=lat;j++){let t=Math.PI*j/lat;for(let i=0;i<n;i++){let p=2*Math.PI*i/n;v.push([r*Math.sin(t)*Math.cos(p),r*Math.sin(t)*Math.sin(p),r*Math.cos(t)])}}for(let j=0;j<lat;j++)for(let i=0;i<n;i++)f.push([j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i]);return {v,f,labels:[]}}
+function sphere(r=1.1){let v=[],f=[],lat=12,n=24;for(let j=0;j<=lat;j++){let t=Math.PI*j/lat;for(let i=0;i<n;i++){let p=2*Math.PI*i/n;v.push([r*Math.sin(t)*Math.cos(p),r*Math.sin(t)*Math.sin(p),r*Math.cos(t)])}}for(let j=0;j<lat;j++)for(let i=0;i<n;i++)f.push([j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i]);return {v,f,labels:[],surface:{type:'sphere',r}}}
 const shapes={cube:()=>cube,tetra:()=>tetra,prism:()=>solid(3,1.25,1.25),pyramid:()=>solid(4,1.4,0),frustum:()=>solid(4,1.4,.65),octa:()=>oct,cylinder:()=>solid(48,1,1),cone:()=>solid(48,1,0),coneFrustum:()=>solid(48,1.2,.55),sphere:()=>sphere()};
 const names={cube:'Куб',tetra:'Тетраэдр',prism:'Треугольная призма',pyramid:'Пирамида',frustum:'Усечённая пирамида',octa:'Октаэдр',cylinder:'Цилиндр',cone:'Конус',coneFrustum:'Усечённый конус',sphere:'Шар'};
 function edges(m){let e=new Map;for(const f of m.f)for(let i=0;i<f.length;i++){const a=f[i],b=f[(i+1)%f.length],k=[a,b].sort((a,b)=>a-b).join(',');e.set(k,[a,b])}return [...e.values()]}
@@ -116,20 +116,66 @@ function cut(m,points){const n=cross(sub(points[1],points[0]),sub(points[2],poin
 function model(host,mode){
 const cv=host.querySelector('canvas'),ctx=cv.getContext('2d'),sel=host.querySelector('.geo-shape'),options=host.querySelector('.geo-options'),read=host.querySelector('.geo-read');let rx=-.48,ry=.72,params=[.45,.54,.48],shape=names[mode]?mode:mode==='section'?'cube':mode==='platonic'?'tetra':mode.includes('sphere')?'sphere':mode.includes('cylinder')?'cylinder':mode.includes('cone')?'cone':mode==='projection'||mode==='threeperp'?'pyramid':'cube',preset=0,rendered=[],proj,drag=null;
 const section=mode==='section',isSphereCut=mode==='spherecut',angleMode=['dihedral','parallelplane','perpplane','projection','planes','threeperp','lines','vectors','axes','transform'].includes(mode);
-const eligible=section?['cube','tetra','prism','pyramid']:mode==='platonic'?['tetra','cube','octa']:Object.keys(names);sel.innerHTML=eligible.map(k=>'<option value="'+k+'"'+(k===shape?' selected':'')+'>'+names[k]+'</option>').join('');
+const fixed=['spherecut','cylinderprism','conepyramid','spheremesh','spherecube','spherecylinder','spherecone'].includes(mode);const eligible=fixed?[shape]:section?['cube','tetra','prism','pyramid']:mode==='platonic'?['tetra','cube','octa']:Object.keys(names);sel.disabled=fixed;sel.hidden=fixed;sel.innerHTML=eligible.map(k=>'<option value="'+k+'"'+(k===shape?' selected':'')+'>'+names[k]+'</option>').join('');
 if(section){options.innerHTML='<div class="geo-controls"><button class="geo-preset">Другие рёбра</button></div><div class="geo-ranges">'+['P','Q','R'].map((l,i)=>'<label>'+l+' · положение на ребре <output></output><input type="range" min="5" max="95" value="'+Math.round(params[i]*100)+'" aria-label="Положение точки '+l+'"></label>').join('')+'</div>'}
 else if(isSphereCut){options.innerHTML='<label>Расстояние плоскости от центра <output></output><input type="range" min="0" max="100" value="45" aria-label="Расстояние от центра"></label>'}
 else if(angleMode){options.innerHTML='<label>'+(['dihedral','projection','vectors','lines'].includes(mode)?'Угол / положение':'Положение модели')+' <output></output><input type="range" min="5" max="95" value="45" aria-label="Параметр модели"></label>'}
 else{options.innerHTML='<label>Размер модели <output></output><input type="range" min="55" max="145" value="100" aria-label="Размер модели"></label>'}
 const inputs=[...options.querySelectorAll('input')];function sync(){inputs.forEach((v,i)=>{const o=v.parentElement.querySelector('output');if(o)o.textContent=v.value+'%'});}
 function edgeChoice(m){const es=edges(m);if(shape==='cube')return preset%2?[[0,1],[2,6],[3,7]]:[[0,1],[0,3],[0,4]];if(shape==='tetra')return preset%2?[[0,1],[1,3],[2,3]]:[[0,1],[0,2],[0,3]];if(shape==='prism')return preset%2?[[0,1],[1,4],[2,5]]:[[0,1],[0,2],[0,3]];if(shape==='pyramid')return preset%2?[[0,1],[1,4],[3,4]]:[[0,1],[0,3],[0,4]];return es.slice(0,3)}
-function draw(){if(!cv.isConnected)return;sync();const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);const s=(angleMode||section||isSphereCut?1:+inputs[0].value/100)*Math.min(W,H)*.24;
+function draw(){if(!cv.isConnected)return;sync();const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);const s=(angleMode||section||isSphereCut?1:+inputs[0].value/100)*Math.min(W,H)*.215;
 function rotate(v){const x=v[0]*Math.cos(ry)+v[1]*Math.sin(ry),y=-v[0]*Math.sin(ry)+v[1]*Math.cos(ry);return [x,y*Math.sin(rx)-v[2]*Math.cos(rx),y*Math.cos(rx)+v[2]*Math.sin(rx)]}
 proj=v=>{const p=rotate(v);return [W/2+p[0]*s,H/2+p[1]*s,p[2]]};
 function path(ps,fill,stroke='#595880',w=1.8,close=true){if(!ps.length)return;ctx.beginPath();ps.forEach((v,i)=>{const p=proj(v);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});if(close)ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}}
 function line(a,b,col='#595880',w=3,dash=false){ctx.setLineDash(dash?[8,7]:[]);path([a,b],null,col,w,false);ctx.setLineDash([])}
 function point(v,label,col='#595880',r=6){let [x,y]=proj(v);ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();if(label){ctx.font='bold 17px system-ui';ctx.fillText(label,x+10,y-10)}}
-function mesh(m,fill='#CBCBE7',outline=true){const f=m.f.map(f=>({f,z:f.reduce((a,i)=>a+rotate(m.v[i])[2],0)/f.length})).sort((a,b)=>a.z-b.z);for(const q of f)path(q.f.map(i=>m.v[i]),fill+(m.v.length>30?'14':'35'),null);if(outline){if(m.v.length<=30)for(const e of edges(m))line(m.v[e[0]],m.v[e[1]],'#595880',2);else{for(let i=0;i<f.length;i+=Math.max(1,Math.floor(f.length/24)))path(f[i].f.map(j=>m.v[j]),null,'#59588055',1.2);}}m.labels.forEach((l,i)=>point(m.v[i],l,'#595880',4))}
+// Smooth surfaces use a single silhouette rather than overlapping mesh faces.
+const curveInk='#595880',hiddenInk='#9694b3';
+function screenPath(ps,fill,stroke=null,w=2.3){
+ if(!ps.length)return;ctx.beginPath();ps.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.lineJoin='round';ctx.stroke()}
+}
+function hull(points){
+ const pts=points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const half=arr=>{const out=[];for(const p of arr){while(out.length>1&&turn(out[out.length-2],out[out.length-1],p)<=1e-8)out.pop();out.push(p)}return out.slice(0,-1)};
+ return half(pts).concat(half(pts.slice().reverse()));
+}
+function strokeArc(ps,visible,front=curveInk,back=hiddenInk,w=2.3){
+ const n=ps.length,vis=ps.map((p,i)=>visible(mix(p,ps[(i+1)%n],.5)));
+ let start=0;for(let i=0;i<n;i++)if(vis[i]!==vis[(i+n-1)%n]){start=i;break}
+ let k=0;while(k<n){const good=vis[(start+k)%n];ctx.beginPath();let p=proj(ps[(start+k)%n]);ctx.moveTo(p[0],p[1]);do{k++;p=proj(ps[(start+k)%n]);ctx.lineTo(p[0],p[1])}while(k<n&&vis[(start+k)%n]===good);
+ ctx.strokeStyle=good?front:back;ctx.lineWidth=good?w:1.55;ctx.setLineDash(good?[]:[7,7]);ctx.stroke();ctx.setLineDash([])}
+}
+function smoothSphere(m,fill,transparent=false){
+ const r=m.surface.r,center=add(m.v[0],[0,0,-r]),p=proj(center),R=r*s;
+ const green=fill==='#ACBD6F',g=ctx.createRadialGradient(p[0]-R*.32,p[1]-R*.35,R*.05,p[0],p[1],R);
+ const colors=green?['#f5f8e4','#d8e6ab','#8da35a']:['#f9f8ff','#d9d8ed','#9996c7'];
+ [0,.62,1].forEach((v,i)=>g.addColorStop(v,colors[i]+(transparent?'55':'ed')));
+ ctx.beginPath();ctx.arc(p[0],p[1],R,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=curveInk;ctx.lineWidth=2.5;ctx.stroke();
+ if(!isSphereCut){const equator=ring(160,r,0).map(v=>add(v,center));strokeArc(equator,v=>rotate(sub(v,center))[2]>=0,green?'#728545':curveInk,hiddenInk,1.9)}
+}
+function smoothRevolution(m,fill,transparent=false){
+ const {r1,r2,z}=m.surface,A=ring(160,r1,-z),B=r2?ring(160,r2,z):[[0,0,z]],pa=A.map(proj),pb=B.map(proj),outline=hull(pa.concat(pb)),green=fill==='#ACBD6F';
+ const xs=outline.map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs),g=ctx.createLinearGradient(lo,0,hi,0);
+ const colors=green?['#9bad75','#eef4d9','#d3dfa7','#91a65d']:['#aca9d3','#faf9ff','#deddf0','#a19ec8'];
+ [0,.32,.62,1].forEach((v,i)=>g.addColorStop(v,colors[i]+(transparent?'55':'e8')));
+ screenPath(outline,g,curveInk,2.4);
+ const topFront=rotate([0,0,1])[2]>=0;
+ const visibleSide=p=>rotate([p[0],p[1],(r1-r2)*Math.hypot(p[0],p[1])/(2*z)])[2]>=0;
+ const cap=(ps,front)=>{if(front)screenPath(ps.map(proj),green?'#e7efcfb8':'#e9e8f7db')};
+ if(r2)cap(B,topFront);cap(A,!topFront);
+ strokeArc(A,p=>!topFront||visibleSide(p),curveInk,hiddenInk,2.35);
+ if(r2)strokeArc(B,p=>topFront||visibleSide(p),curveInk,hiddenInk,2.35);
+}
+function mesh(m,fill='#CBCBE7',outline=true,transparent=false){
+ if(m.surface?.type==='sphere'){smoothSphere(m,fill,transparent);return}
+ if(m.surface?.type==='revolution'){smoothRevolution(m,fill,transparent);return}
+ const f=m.f.map(f=>({f,z:f.reduce((a,i)=>a+rotate(m.v[i])[2],0)/f.length})).sort((a,b)=>a.z-b.z);
+ for(const q of f)path(q.f.map(i=>m.v[i]),fill+'35',null);
+ if(outline)for(const e of edges(m))line(m.v[e[0]],m.v[e[1]],'#595880',2);
+ m.labels.forEach((l,i)=>point(m.v[i],l,'#595880',4))
+}
+
 const m=shapes[shape]();let note=names[shape]+' · вращение в трёх измерениях';const t=params[0],a=t*Math.PI;
 if(mode==='axes'||mode==='vectors'){for(const [v,l] of [[[1.65,0,0],'x'],[[0,1.65,0],'y'],[[0,0,1.65],'z']]){line(mul(v,-1),v,'#9b9aba',2);point(v,l)}point([0,0,0],'O');if(mode==='vectors'){const A=[1.05,.1,.4],B=[Math.cos(a),Math.sin(a),.85];line([0,0,0],A,'#F16F33',5);line([0,0,0],B,'#82944a',5);line(A,add(A,B),'#82944a',2,true);line(B,add(A,B),'#F16F33',2,true);line([0,0,0],add(A,B),'#595880',4);point(A,'a','#F16F33');point(B,'b','#82944a');point(add(A,B),'a+b');note='Оранжевый и зелёный — векторы; фиолетовая диагональ — сумма.'}else{const p=[.3+t,.75,1.15];point(p,'M','#F16F33');line(p,[p[0],p[1],0],'#F16F33',2,true);line([p[0],p[1],0],[p[0],0,0],'#82944a',2,true);line([p[0],p[1],0],[0,p[1],0],'#82944a',2,true);note='Координаты точки читаются по трём взаимно перпендикулярным осям.'}}
 else if(mode==='dihedral'||mode==='parallelplane'||mode==='perpplane'||mode==='planes'){
@@ -138,13 +184,13 @@ else if(mode==='projection'||mode==='threeperp'){path([[-1.5,-1.2,0],[1.5,-1.2,0
 else if(mode==='lines'){mesh(cube);const V=[-1,-1,-1],W0=[1,-1,-1];line(V,W0,'#F16F33',6);const Q=[1,1,1];line(Q,add(Q,[Math.cos(a),0,Math.sin(a)]),'#82944a',6);note='Оранжевая и зелёная прямые: угол между направлениями ≈ '+Math.min(Math.round(a*180/Math.PI),180-Math.round(a*180/Math.PI))+'°.'}
 else if(mode==='transform'){mesh(cube,'#CBCBE7');mesh({v:cube.v.map(v=>add(mul(v,.5+t),[.55,0,.3])),f:cube.f,labels:[]},'#ACBD6F');note='Исходная фигура — фиолетовая, изменённая — зелёная (подобие).'}
 else if(section){mesh(m);const e=edgeChoice(m);rendered=e.map(([i,j],k)=>mix(m.v[i],m.v[j],params[k]));const poly=cut(m,rendered);if(poly.length>=3){path(poly,'#FCE2A9B0','#F16F33',4);poly.forEach(v=>point(v,'','#F16F33',4))}e.forEach(([i,j])=>line(m.v[i],m.v[j],'#82944a',3));rendered.forEach((p,i)=>point(p,['P','Q','R'][i],'#F16F33',10));note=poly.length>=3?'Сечение: '+poly.length+' вершин · '+({3:'треугольник',4:'четырёхугольник',5:'пятиугольник',6:'шестиугольник'}[poly.length]||'многоугольник')+'. Жёлтая область — плоскость сечения внутри тела.':'Точки почти коллинеарны. Измените их положение.'}
-else if(isSphereCut){mesh(sphere());const d=t*1.1,r=Math.sqrt(Math.max(0,1.21-d*d)),circle=ring(80,r,d);path(circle,'#FCE2A9B0','#F16F33',4);line([0,0,0],[0,0,d],'#82944a',3);line([0,0,d],circle[0],'#F16F33',3);point([0,0,0],'O');point([0,0,d],'H');note='d/R = '+t.toFixed(2)+'; радиус сечения ρ/R ≈ '+Math.sqrt(1-t*t).toFixed(2)+'.'}
-else if(mode==='cylinderprism'){mesh(solid(48,1.35,1.35),'#CBCBE7');mesh(solid(4,1.35,1.35),'#ACBD6F');note='Вписанная призма и цилиндр имеют одинаковую высоту.'}
-else if(mode==='conepyramid'){mesh(solid(48,1.35,0),'#CBCBE7');mesh(solid(4,1.35,0),'#ACBD6F');note='Вписанная пирамида и конус имеют общую вершину и высоту.'}
-else if(mode==='spheremesh'||mode==='spherecube'){mesh(sphere(mode==='spheremesh'?Math.sqrt(3):1),'#CBCBE7');mesh(cube,'#ACBD6F');note=mode==='spheremesh'?'Куб вписан в сферу: вершины на её поверхности.':'Сфера вписана в куб: касается всех шести граней.'}
-else if(mode==='spherecylinder'){mesh(solid(48,1,1),'#CBCBE7');mesh(sphere(1),'#ACBD6F');note='Вписанный шар касается двух оснований цилиндра и боковой поверхности.'}
-else if(mode==='spherecone'){mesh(solid(48,1.35,0),'#CBCBE7');const r=1.35*2/(1.35+Math.hypot(1.35,2)),sm=sphere(r);sm.v=sm.v.map(v=>add(v,[0,0,-1+r]));mesh(sm,'#ACBD6F');note='Вписанная сфера касается основания и боковой поверхности конуса.'}
-else{mesh(m);if(['cylinder','cone','coneFrustum'].includes(shape)){line([0,0,-1],[0,0,1],'#F16F33',4,true);line([0,0,-1],m.v[0],'#82944a',4);point([0,0,0],'h','#F16F33');point(mix([0,0,-1],m.v[0],.5),'R','#82944a');note+=' · оранжевый — высота, зелёный — радиус основания.'}if(shape==='sphere'){line([0,0,0],[1.1,0,0],'#F16F33',4);point([0,0,0],'O');point([.6,0,0],'R','#F16F33')}}
+else if(isSphereCut){mesh(sphere(),'#CBCBE7',true,true);const d=t*1.1,r=Math.sqrt(Math.max(0,1.21-d*d)),circle=ring(80,r,d);path(circle,'#FCE2A9B0','#F16F33',4);line([0,0,0],[0,0,d],'#82944a',3);line([0,0,d],circle[0],'#F16F33',3);point([0,0,0],'O');point([0,0,d],'H');note='d/R = '+t.toFixed(2)+'; радиус сечения ρ/R ≈ '+Math.sqrt(1-t*t).toFixed(2)+'.'}
+else if(mode==='cylinderprism'){mesh(solid(48,1.35,1.35),'#CBCBE7',true,true);mesh(solid(4,1.35,1.35),'#ACBD6F');note='Вписанная призма и цилиндр имеют одинаковую высоту.'}
+else if(mode==='conepyramid'){mesh(solid(48,1.35,0),'#CBCBE7',true,true);mesh(solid(4,1.35,0),'#ACBD6F');note='Вписанная пирамида и конус имеют общую вершину и высоту.'}
+else if(mode==='spheremesh'||mode==='spherecube'){if(mode==='spheremesh'){mesh(sphere(Math.sqrt(3)),'#CBCBE7',true,true);mesh(cube,'#ACBD6F')}else{mesh(cube,'#CBCBE7');mesh(sphere(1),'#ACBD6F')};note=mode==='spheremesh'?'Куб вписан в сферу: вершины на её поверхности.':'Сфера вписана в куб: касается всех шести граней.'}
+else if(mode==='spherecylinder'){mesh(solid(48,1,1),'#CBCBE7',true,true);mesh(sphere(1),'#ACBD6F');note='Вписанный шар касается двух оснований цилиндра и боковой поверхности.'}
+else if(mode==='spherecone'){mesh(solid(48,1.35,0),'#CBCBE7',true,true);const r=1.35*2/(1.35+Math.hypot(1.35,2)),sm=sphere(r);sm.v=sm.v.map(v=>add(v,[0,0,-1+r]));mesh(sm,'#ACBD6F');note='Вписанная сфера касается основания и боковой поверхности конуса.'}
+else{mesh(m);if(['cylinder','cone','coneFrustum'].includes(shape)){line([0,0,-1],[0,0,1],'#F16F33',4,true);line([0,0,-1],m.v[0],'#82944a',3);point([0,0,0],'h','#F16F33',3);point([0,0,-1],'O','#595880',4);point(mix([0,0,-1],m.v[0],.58),'R','#82944a',2);if(shape==='coneFrustum'){const q=[.55*Math.cos(Math.PI/4),.55*Math.sin(Math.PI/4),1];line([0,0,1],q,'#82944a',3);point(mix([0,0,1],q,.65),'r','#82944a',2)}if(shape==='cone')point([0,0,1],'S','#595880',4);note+=' · оранжевый — высота, зелёный — радиус основания.'}if(shape==='sphere'){line([0,0,0],[1.1,0,0],'#F16F33',4);point([0,0,0],'O');point([.6,0,0],'R','#F16F33')}}
 read.textContent=note;
 }
 inputs.forEach((el,i)=>el.addEventListener('input',()=>{params[i]=+el.value/100;draw()}));sel.onchange=()=>{shape=sel.value;draw()};host.querySelector('.geo-left').onclick=()=>{ry-=.35;draw()};host.querySelector('.geo-right').onclick=()=>{ry+=.35;draw()};host.querySelector('.geo-reset').onclick=()=>{rx=-.48;ry=.72;params=[.45,.54,.48];inputs.forEach((e,i)=>e.value=section||isSphereCut||angleMode?Math.round(params[i]*100):100);draw()};const pbutton=host.querySelector('.geo-preset');if(pbutton)pbutton.onclick=()=>{preset++;draw()};
